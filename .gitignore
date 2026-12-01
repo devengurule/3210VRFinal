@@ -112,3 +112,19 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+
+# Auto generated vr files 
+
+
+
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/DemoAssets/Textures/Concrete_Normal.tif
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/Models/BlinkVisual.fbx
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/Models/Pinch_Pointer_LOD0.fbx
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/Models/Primitive_Cylinder.fbx
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/Models/Primitive_Wedge.fbx
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/Models/Reticle_Torus.fbx
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/Models/UniversalController.fbx
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/Textures/DefaultMaterial_AO.png
+Assets/Samples/XR Interaction Toolkit/3.5.1/Starter Assets/TunnelingVignette/TunnelingVignetteHemisphere.fbx
+Assets/XR/Settings/OpenXRPackageSettings.asset
