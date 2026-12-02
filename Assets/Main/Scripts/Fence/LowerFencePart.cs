@@ -13,6 +13,9 @@ public class LowerFencePart : MonoBehaviour
     private float jointLimit;
 
     private bool isClosed;
+    private bool announcedState;
+
+    private bool usingBatteries;
 
     private void Awake()
     {
@@ -26,6 +29,20 @@ public class LowerFencePart : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        DayManager.AnnounceShiftStart += MakeBatterySpendable;
+
+        TimerScript.AnnounceTimeCompletion += StopBatterySpending;
+    }
+
+    private void OnDisable()
+    {
+        DayManager.AnnounceShiftStart -= MakeBatterySpendable;
+
+        TimerScript.AnnounceTimeCompletion -= StopBatterySpending;
+    }
+
     private void FixedUpdate()
     {
         if (transform.parent != null && !AtLimit())
@@ -33,7 +50,7 @@ public class LowerFencePart : MonoBehaviour
             PushToLimit();
         }
 
-        if (transform.parent == null) UpdateClosedState();
+        if (transform.parent == null) announcedState = false;
 
         if (rb.linearVelocity.y == 0) return;
 
@@ -47,6 +64,7 @@ public class LowerFencePart : MonoBehaviour
         if (transform.position.y < jointAnchor.y)
         {
             isClosed = true;
+            SpendBattery();
         }
         else
         {
@@ -62,7 +80,7 @@ public class LowerFencePart : MonoBehaviour
 
         float chosenLimit = 0;
 
-        if (isClosed)
+        if (transform.position.y < jointAnchor.y)
         {
             chosenLimit = jointAnchor.y - jointLimit;
             if (transform.position.y > chosenLimit) return false;
@@ -73,6 +91,12 @@ public class LowerFencePart : MonoBehaviour
             if (transform.position.y < chosenLimit) return false;
         }
 
+        if (announcedState == false)
+        {
+            announcedState = true;
+            UpdateClosedState();
+        }
+        
         return true;
     }
 
@@ -80,7 +104,7 @@ public class LowerFencePart : MonoBehaviour
     {
         if (joint == null) return;
 
-        if (isClosed)
+        if (transform.position.y < jointAnchor.y)
         {
             rb.linearVelocity = new Vector3(0, -0.1f, 0);
         }
@@ -88,6 +112,23 @@ public class LowerFencePart : MonoBehaviour
         {
             rb.linearVelocity = new Vector3(0, 0.1f, 0);
         }
+    }
+
+    private void SpendBattery()
+    {
+        if (!usingBatteries) return;
+
+        //Battery use code
+    }
+
+    private void MakeBatterySpendable()
+    {
+        usingBatteries = true;
+    }
+
+    private void StopBatterySpending()
+    {
+        usingBatteries = false;
     }
 
     private void AnnounceClosedState()
