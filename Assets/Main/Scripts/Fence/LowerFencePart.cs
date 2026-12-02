@@ -1,18 +1,20 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class LowerFencePart : MonoBehaviour
 {
+    [SerializeField] private float limitThreshold;
+    [SerializeField] private float pushSpeed;
     public static event Action FenceMoving;
     public static event Action<bool> IsFenceClosed;
-
     private Rigidbody rb;
-
     private ConfigurableJoint joint;
-    private Vector3 jointAnchor;
     private float jointLimit;
-
     private bool isClosed;
+    private bool isGrabbed;
+    private float upperPosition;
+    private float lowerPosition;
 
     private void Awake()
     {
@@ -21,82 +23,90 @@ public class LowerFencePart : MonoBehaviour
 
         if (joint != null)
         {
-            jointAnchor = joint.anchor;
+            //jointAnchor = joint.anchor;
             jointLimit = joint.linearLimit.limit;
+
+            upperPosition = transform.position.y + jointLimit;
+            lowerPosition = transform.position.y - jointLimit;
         }
     }
 
     private void FixedUpdate()
     {
-        if (transform.parent != null && !AtLimit())
-        {
-            PushToLimit();
-        }
+        CheckAtLimit();
 
-        if (transform.parent == null) UpdateClosedState();
+        PushToLimit();
+
+        AnnounceClosedState();
 
         if (rb.linearVelocity.y == 0) return;
 
         FenceMoving?.Invoke();
     }
 
-    private void UpdateClosedState()
-    {
-        if (joint == null) return;
-
-        if (transform.position.y < jointAnchor.y)
-        {
-            isClosed = true;
-        }
-        else
-        {
-            isClosed = false;
-        }
-
-        AnnounceClosedState();
-    }
-
-    private bool AtLimit()
+    private bool CheckAtLimit()
     {
         if (joint == null) return false;
 
-        float chosenLimit = 0;
+        float lowerLimitDist = Mathf.Abs(transform.position.y - lowerPosition);
 
-        if (isClosed)
+        if (lowerLimitDist <= limitThreshold)
         {
-            chosenLimit = jointAnchor.y - jointLimit;
-            if (transform.position.y > chosenLimit) return false;
+            isClosed = true;
         }
-        else
-        {
-            chosenLimit = jointAnchor.y + jointLimit;
-            if (transform.position.y < chosenLimit) return false;
-        }
+        else isClosed = false;
 
-        return true;
+        return isClosed;
     }
 
     private void PushToLimit()
     {
-        if (joint == null) return;
+        if (joint == null || isGrabbed) return;
 
         if (isClosed)
         {
-            rb.linearVelocity = new Vector3(0, -0.1f, 0);
+            // Move to Lower Position
+            MoveToYPos(lowerPosition);
         }
         else
         {
-            rb.linearVelocity = new Vector3(0, 0.1f, 0);
+            // Move to Upper Position
+            MoveToYPos(upperPosition);
         }
+    }
+
+    private void MoveToYPos(float yPos)
+    {
+        float distance = yPos - transform.position.y;
+
+        Debug.Log(distance);
+
+        if (Mathf.Abs(distance) < 0.001)
+        {
+            // Set position to equal the limit
+            transform.position = new(transform.position.x, yPos, transform.position.z);
+            
+            // Call fence props to realign themselves
+            FenceMoving?.Invoke();
+
+            rb.linearVelocity = Vector3.zero;
+            return;
+        }
+
+        float targetVelocity = Mathf.Clamp(distance, -pushSpeed, pushSpeed);
+
+        float deltaVelocity = Mathf.Lerp(0, targetVelocity - rb.linearVelocity.y, 1 - Mathf.Exp(-8f * Time.deltaTime));
+
+        rb.linearVelocity += Vector3.up * deltaVelocity;
     }
 
     private void AnnounceClosedState()
     {
-        try
-        {
-            Debug.Log(isClosed);
-            IsFenceClosed.Invoke(isClosed);
-        }
-        catch (Exception) { };
+        IsFenceClosed?.Invoke(isClosed);
+    }
+
+    public void ToggleIsGrabbed(bool isBeingGrabbed)
+    {
+        isGrabbed = isBeingGrabbed;
     }
 }
