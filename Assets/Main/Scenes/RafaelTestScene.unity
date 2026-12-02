@@ -5451,6 +5451,7 @@ MonoBehaviour:
   displayInUniverse: 1
   dayStartInMinutes: 60
   dayEndInMinutes: 300
+  defaultTimeInMinutes: 0
   returnDigital: 1
   returnAnalog: 0
 --- !u!4 &351373031

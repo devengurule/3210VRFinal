@@ -4,6 +4,7 @@ using UnityEngine;
 public class BulletScript : MonoBehaviour
 {
     [SerializeField] private float bulletSpeed;
+    [SerializeField] private GameObject hitParticlePrefab;
 
     private void Start()
     {
@@ -15,6 +16,12 @@ public class BulletScript : MonoBehaviour
         if (collision.gameObject.name == "NPC") //Name is temporary just in case either of you are using a tag
         {
             Destroy(collision.gameObject);
+        }
+
+        if (hitParticlePrefab != null)
+        {
+            GameObject particles = Instantiate(hitParticlePrefab);
+            particles.transform.position = transform.position;
         }
 
         StopAllCoroutines();
