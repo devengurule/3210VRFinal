@@ -23,7 +23,6 @@ public class TransitionController : MonoBehaviour
         {
             StopCoroutine(FadeRoutine);
         }
-
         // Start fade coroutine
         FadeRoutine = StartCoroutine(FadeEnumerator(target));
     }

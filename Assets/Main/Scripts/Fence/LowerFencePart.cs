@@ -23,7 +23,6 @@ public class LowerFencePart : MonoBehaviour
 
         if (joint != null)
         {
-            //jointAnchor = joint.anchor;
             jointLimit = joint.linearLimit.limit;
 
             upperPosition = transform.position.y + jointLimit;
@@ -78,8 +77,6 @@ public class LowerFencePart : MonoBehaviour
     private void MoveToYPos(float yPos)
     {
         float distance = yPos - transform.position.y;
-
-        Debug.Log(distance);
 
         if (Mathf.Abs(distance) < 0.001)
         {

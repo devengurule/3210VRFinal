@@ -75,7 +75,7 @@ public class MonitorController : MonoBehaviour
         bulletHighlight.SetActive(currentItem == CurrentItem.bullet);
         batteryHighlight.SetActive(currentItem == CurrentItem.battery);
 
-        mode = MonitorMode.shop;
+        mode = MonitorMode.camera;
 
         // Disable the return button since the player starts at the register
         returnButton.SetActive(false);
