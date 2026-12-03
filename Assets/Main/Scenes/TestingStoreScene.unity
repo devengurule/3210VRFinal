@@ -889,7 +889,7 @@ MonoBehaviour:
   scannableItems:
   - {fileID: 11400000, guid: 848739d611544d641a0c867575bc4f60, type: 2}
   - {fileID: 11400000, guid: e5137ce4f5deb8247adeed36a09d7e10, type: 2}
-  howManyItems: 5
+  howManyItems: 1
 --- !u!4 &20668894
 Transform:
   m_ObjectHideFlags: 0

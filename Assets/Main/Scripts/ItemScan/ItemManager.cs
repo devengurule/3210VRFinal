@@ -9,14 +9,7 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
 
     void Start()
     {
-        // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = FindObjectsOfType<MonoBehaviour>();
-
-        for (int i = 0; i < allScripts.Length; i++)
-        {
-            if (allScripts[i] is I_Items && allScripts[i] != this)
-                m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
-        }
+     
     }
 
     // keep empty
@@ -41,12 +34,24 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
 
         if (scannedItems >= spawnedItems)
         {
+            spawnedItems = 0;
+            scannedItems = 0;
+            m_AllTrackingSpawns.Clear();
+
+            // This finds all objects that use the scan interface.
+            MonoBehaviour[] allScripts = FindObjectsOfType<MonoBehaviour>();
+
+            for (int i = 0; i < allScripts.Length; i++)
+            {
+                if (allScripts[i] is I_Items && allScripts[i] != this)
+                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+            }
+
             for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
                 m_AllTrackingSpawns[i].AllItemsScanned();
             }
-            spawnedItems = 0;
-            scannedItems = 0;
+          
 
 }
 
