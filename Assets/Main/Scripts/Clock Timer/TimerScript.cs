@@ -46,7 +46,7 @@ public class TimerScript : MonoBehaviour
         }
 
         ResetTimer();
-        //StartTimer();
+        StartTimer();
 
         if (displayInUniverse)
         {

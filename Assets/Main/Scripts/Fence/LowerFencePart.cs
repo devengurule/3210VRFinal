@@ -7,16 +7,17 @@ public class LowerFencePart : MonoBehaviour
     public static event Action<bool> IsFenceClosed;
     public static event Action UseBattery;
 
+    [SerializeField] private float limitThreshold;
+    [SerializeField] private float pushSpeed;
     private Rigidbody rb;
-
     private ConfigurableJoint joint;
-    private Vector3 jointAnchor;
     private float jointLimit;
-
     private bool isClosed;
-    private bool announcedState;
-
-    private bool usingBatteries;
+    private bool isGrabbed;
+    private bool costsBattery;
+    private bool spendTried;
+    private float upperPosition;
+    private float lowerPosition;
 
     private void Awake()
     {
@@ -25,120 +26,128 @@ public class LowerFencePart : MonoBehaviour
 
         if (joint != null)
         {
-            jointAnchor = joint.anchor;
             jointLimit = joint.linearLimit.limit;
+
+            upperPosition = transform.position.y + jointLimit;
+            lowerPosition = transform.position.y - jointLimit;
         }
     }
 
     private void OnEnable()
     {
-        DayManager.AnnounceShiftStart += MakeBatterySpendable;
+        DayManager.AnnounceShiftStart += EnableBatteryCost;
 
-        TimerScript.AnnounceTimeCompletion += StopBatterySpending;
+        TimerScript.AnnounceTimeCompletion += DisableBatteryCost;
     }
 
     private void OnDisable()
     {
-        DayManager.AnnounceShiftStart -= MakeBatterySpendable;
+        DayManager.AnnounceShiftStart -= EnableBatteryCost;
 
-        TimerScript.AnnounceTimeCompletion -= StopBatterySpending;
+        TimerScript.AnnounceTimeCompletion -= DisableBatteryCost;
     }
 
     private void FixedUpdate()
     {
-        if (transform.parent != null && !AtLimit())
-        {
-            PushToLimit();
-        }
+        CheckAtLimit();
 
-        if (transform.parent == null) announcedState = false;
+        PushToLimit();
+
+        AnnounceClosedState();
 
         if (rb.linearVelocity.y == 0) return;
 
         FenceMoving?.Invoke();
     }
 
-    private void UpdateClosedState()
+    private bool CheckAtLimit()
     {
-        if (joint == null) return;
+        if (joint == null) return false;
 
-        if (transform.position.y < jointAnchor.y)
+        float lowerLimitDist = Mathf.Abs(transform.position.y - lowerPosition);
+
+        if (lowerLimitDist <= limitThreshold)
         {
             isClosed = true;
-            SpendBattery();
+
+            if (!spendTried)
+            {
+                spendTried = true;
+                SpendBattery();
+            }
         }
         else
         {
             isClosed = false;
+            spendTried = false;
         }
 
-        AnnounceClosedState();
-    }
-
-    private bool AtLimit()
-    {
-        if (joint == null) return false;
-
-        float chosenLimit = 0;
-
-        if (transform.position.y < jointAnchor.y)
-        {
-            chosenLimit = jointAnchor.y - jointLimit;
-            if (transform.position.y > chosenLimit) return false;
-        }
-        else
-        {
-            chosenLimit = jointAnchor.y + jointLimit;
-            if (transform.position.y < chosenLimit) return false;
-        }
-
-        if (announcedState == false)
-        {
-            announcedState = true;
-            UpdateClosedState();
-        }
-        
-        return true;
+        return isClosed;
     }
 
     private void PushToLimit()
     {
-        if (joint == null) return;
+        if (joint == null || isGrabbed) return;
 
-        if (transform.position.y < jointAnchor.y)
+        if (isClosed)
         {
-            rb.linearVelocity = new Vector3(0, -0.1f, 0);
+            // Move to Lower Position
+            MoveToYPos(lowerPosition);
         }
         else
         {
-            rb.linearVelocity = new Vector3(0, 0.1f, 0);
+            // Move to Upper Position
+            MoveToYPos(upperPosition);
         }
     }
 
-    private void SpendBattery()
+    private void MoveToYPos(float yPos)
     {
-        if (!usingBatteries) return;
+        float distance = yPos - transform.position.y;
 
-        //Battery use code
-    }
+        if (Mathf.Abs(distance) < 0.001)
+        {
+            // Set position to equal the limit
+            transform.position = new(transform.position.x, yPos, transform.position.z);
 
-    private void MakeBatterySpendable()
-    {
-        usingBatteries = true;
-    }
+            // Call fence props to realign themselves
+            FenceMoving?.Invoke();
 
-    private void StopBatterySpending()
-    {
-        usingBatteries = false;
+            rb.linearVelocity = Vector3.zero;
+            return;
+        }
+
+        float targetVelocity = Mathf.Clamp(distance, -pushSpeed, pushSpeed);
+
+        float deltaVelocity = Mathf.Lerp(0, targetVelocity - rb.linearVelocity.y, 1 - Mathf.Exp(-8f * Time.deltaTime));
+
+        rb.linearVelocity += Vector3.up * deltaVelocity;
     }
 
     private void AnnounceClosedState()
     {
-        try
-        {
-            Debug.Log(isClosed);
-            IsFenceClosed.Invoke(isClosed);
-        }
-        catch (Exception) { };
+        IsFenceClosed?.Invoke(isClosed);
+    }
+
+    private void EnableBatteryCost()
+    {
+        costsBattery = true;
+    }
+
+    private void DisableBatteryCost()
+    {
+        costsBattery = false;
+    }
+
+    private void SpendBattery()
+    {
+        if (!costsBattery) return;
+
+        UseBattery?.Invoke();
+    }
+
+    public void ToggleIsGrabbed(bool isBeingGrabbed)
+    {
+        isGrabbed = isBeingGrabbed;
     }
 }
