@@ -49,7 +49,7 @@ public class BatteryPanel : MonoBehaviour
             socketsAndBatteries.Add(socketOwner, interactable);
             batteriesIn++;
 
-            StartCoroutine(TestRun());
+            //StartCoroutine(TestRun());
         }
         else
         {
