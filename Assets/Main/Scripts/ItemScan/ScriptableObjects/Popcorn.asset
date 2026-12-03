@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Popcorn
   m_EditorClassIdentifier: Assembly-CSharp::ScannableItem
   itemName: PopCorn
-  itemPrice: 25
+  itemPrice: 100
   itemMesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}

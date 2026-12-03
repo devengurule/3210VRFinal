@@ -94,7 +94,7 @@ public class MonitorController : MonoBehaviour
 
         currentMoney.text = currentTotalMoney.ToString();
 
-        mode = MonitorMode.camera;
+        mode = MonitorMode.shop;
 
         // Disable the return button since the player starts at the register
         returnButton.SetActive(false);
@@ -165,6 +165,8 @@ public class MonitorController : MonoBehaviour
     private void OnCustomerOrderCompleted(int value)
     {
         currentTotalMoney += value;
+
+        currentMoney.text = currentTotalMoney.ToString();
     }
 
     private void TeleportPlayerSequence(Transform position)
@@ -269,6 +271,8 @@ public class MonitorController : MonoBehaviour
         if (mode != MonitorMode.shop) return;
 
         currentTotalMoney -= totalPreviewMoney;
+
+        currentMoney.text = currentTotalMoney.ToString();
 
         if (currentTotalMoney < 0) return;
 

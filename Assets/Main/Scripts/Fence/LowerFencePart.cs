@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class LowerFencePart : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class LowerFencePart : MonoBehaviour
     private bool spendTried;
     private float upperPosition;
     private float lowerPosition;
+    private bool isCharged = true;
 
     private void Awake()
     {
@@ -44,6 +46,9 @@ public class LowerFencePart : MonoBehaviour
         DayManager.AnnounceShiftStart += EnableBatteryCost;
 
         TimerScript.AnnounceTimeCompletion += DisableBatteryCost;
+
+        BatteryPanel.Charged += FenceCharged;
+        BatteryPanel.NoCharge += DisableFence;
     }
 
     private void OnDisable()
@@ -51,6 +56,9 @@ public class LowerFencePart : MonoBehaviour
         DayManager.AnnounceShiftStart -= EnableBatteryCost;
 
         TimerScript.AnnounceTimeCompletion -= DisableBatteryCost;
+
+        BatteryPanel.Charged -= FenceCharged;
+        BatteryPanel.NoCharge -= DisableFence;
     }
 
     private void FixedUpdate()
@@ -66,6 +74,20 @@ public class LowerFencePart : MonoBehaviour
         FenceMoving?.Invoke();
     }
 
+    private void FenceCharged()
+    {
+        isCharged = true;
+
+        XRGrabInteractable xrGrab = GetComponent<XRGrabInteractable>();
+
+        if (!xrGrab.enabled) xrGrab.enabled = true;
+    }
+
+    private void DisableFence()
+    {
+        isCharged = false;
+    }
+
     private bool CheckAtLimit()
     {
         if (joint == null) return false;
@@ -76,7 +98,7 @@ public class LowerFencePart : MonoBehaviour
         {
             isClosed = true;
 
-            if (!spendTried)
+            if (!spendTried && isCharged)
             {
                 spendTried = true;
                 SpendBattery();
@@ -84,6 +106,13 @@ public class LowerFencePart : MonoBehaviour
         }
         else
         {
+            if (!isCharged)
+            {
+                XRGrabInteractable xrGrab = GetComponent<XRGrabInteractable>();
+
+                if (xrGrab.enabled) xrGrab.enabled = false;
+            }
+
             isClosed = false;
             spendTried = false;
         }

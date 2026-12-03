@@ -1,13 +1,18 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using Random = UnityEngine.Random;
 
 public class BatteryPanel : MonoBehaviour
 {
     [SerializeField] private List<GameObject> sockets;
     private Dictionary<GameObject, IXRSelectInteractable> socketsAndBatteries = new Dictionary<GameObject, IXRSelectInteractable>();
     [SerializeField] private int batteriesIn;
+
+    public static event Action NoCharge;
+    public static event Action Charged;
 
     private void OnEnable()
     {
@@ -41,6 +46,8 @@ public class BatteryPanel : MonoBehaviour
             sockets.Add(socketOwner);
             socketsAndBatteries.Add(socketOwner, interactable);
             batteriesIn++;
+
+            if (batteriesIn > 0) Charged?.Invoke();
         }
         else
         {
@@ -55,6 +62,8 @@ public class BatteryPanel : MonoBehaviour
             sockets.Remove(socketOwner);
             socketsAndBatteries.Remove(socketOwner);
             batteriesIn--;
+
+            if (batteriesIn <= 0) NoCharge?.Invoke();
         }
     }
 }
