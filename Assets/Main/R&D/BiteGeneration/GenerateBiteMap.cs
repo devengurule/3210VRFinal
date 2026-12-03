@@ -54,8 +54,10 @@ public class GenerateBiteMap
 
             //Add SO to Assets
             EditorUtility.SetDirty(biteMap);
-            AssetDatabase.CreateAsset(biteMap ,"Assets/Main/Rafael/BiteGeneration/" + group[i].name.Replace(" ", "") + "BiteMap.asset");
+            AssetDatabase.CreateAsset(biteMap , "Assets/Main/R&D/BiteGeneration/" + group[i].name.Replace(" ", "") + "BiteMap.asset");
             AssetDatabase.SaveAssetIfDirty(biteMap);
+
+            
         }
     }
 
