@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class TimerScript : MonoBehaviour
@@ -46,12 +47,12 @@ public class TimerScript : MonoBehaviour
         }
 
         ResetTimer();
-        StartTimer();
+        //StartTimer();
 
         if (displayInUniverse)
         {
             CalculateMultiplier();
-            ShowDefaultTime();
+            StartCoroutine(WaitToDefault());
         }
     }
 
@@ -62,6 +63,13 @@ public class TimerScript : MonoBehaviour
         currentTime = Time.time - startTime;
         if (displayInUniverse) ConvertToInUniverse();
         if (currentTime >= totalTimeInSecs) TimeIsUp();
+    }
+
+    private IEnumerator WaitToDefault()
+    {
+        yield return new WaitForEndOfFrame();
+
+        ShowDefaultTime();
     }
 
     private void StartTimer()
