@@ -5,6 +5,7 @@ public class LowerFencePart : MonoBehaviour
 {
     public static event Action FenceMoving;
     public static event Action<bool> IsFenceClosed;
+    public static event Action UseBattery;
 
     private Rigidbody rb;
 
