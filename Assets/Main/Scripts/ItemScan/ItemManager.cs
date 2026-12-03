@@ -41,16 +41,6 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
 
         if (scannedItems >= spawnedItems)
         {
-
-            // This finds all objects that use the scan interface.
-            MonoBehaviour[] allScripts = FindObjectsOfType<MonoBehaviour>();
-
-            for (int i = 0; i < allScripts.Length; i++)
-            {
-                if (allScripts[i] is I_Items && allScripts[i] != this)
-                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
-            }
-
             for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
                 m_AllTrackingSpawns[i].AllItemsScanned();
