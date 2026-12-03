@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class TimerScript : MonoBehaviour
@@ -14,6 +15,7 @@ public class TimerScript : MonoBehaviour
     [SerializeField] private bool displayInUniverse;
     [SerializeField] private int dayStartInMinutes;
     [SerializeField] private int dayEndInMinutes;
+    [SerializeField] private int defaultTimeInMinutes;
     [SerializeField] private bool returnDigital = true;
     [SerializeField] private bool returnAnalog = false;
 
@@ -23,6 +25,20 @@ public class TimerScript : MonoBehaviour
 
     private float inUniverseTimeMultiplier;
 
+    private void OnEnable()
+    {
+        DayManager.AnnounceShiftStart += StartTimer;
+
+        DayManager.AnnounceShiftEnd += ShowDefaultTime;
+    }
+
+    private void OnDisable()
+    {
+        DayManager.AnnounceShiftStart -= StartTimer;
+
+        DayManager.AnnounceShiftEnd -= ShowDefaultTime;
+    }
+
     private void Start()
     {
         if (totalTimeInSecs == 0)
@@ -31,9 +47,13 @@ public class TimerScript : MonoBehaviour
         }
 
         ResetTimer();
-        StartTimer();
+        //StartTimer();
 
-        if (displayInUniverse) CalculateMultiplier();
+        if (displayInUniverse)
+        {
+            CalculateMultiplier();
+            StartCoroutine(WaitToDefault());
+        }
     }
 
     private void Update()
@@ -43,6 +63,13 @@ public class TimerScript : MonoBehaviour
         currentTime = Time.time - startTime;
         if (displayInUniverse) ConvertToInUniverse();
         if (currentTime >= totalTimeInSecs) TimeIsUp();
+    }
+
+    private IEnumerator WaitToDefault()
+    {
+        yield return new WaitForEndOfFrame();
+
+        ShowDefaultTime();
     }
 
     private void StartTimer()
@@ -60,6 +87,13 @@ public class TimerScript : MonoBehaviour
     {
         currentTime = 0;
         startTime = Time.time;
+    }
+
+    private void ShowDefaultTime()
+    {
+        if (!displayInUniverse) return;
+
+        AnnounceTime(defaultTimeInMinutes);
     }
 
     private void TimeIsUp()
@@ -89,6 +123,11 @@ public class TimerScript : MonoBehaviour
 
         int universeTime = dayStartInMinutes + Mathf.FloorToInt(universeMinutesPassed);
 
+        AnnounceTime(universeTime);
+    }
+
+    private void AnnounceTime(int universeTime)
+    {
         try
         {
             if (returnDigital) AnnounceTimeDigital.Invoke(FormatInUniverse(universeTime));

@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletScript
   bulletSpeed: 1
+  hitParticlePrefab: {fileID: 1481373455183981750, guid: 9fcf426ad9684b14d8fed86f38d88b43, type: 3}
 --- !u!54 &2140883860323821948
 Rigidbody:
   m_ObjectHideFlags: 0

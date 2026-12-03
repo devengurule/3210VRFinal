@@ -1,0 +1,69 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+
+public class BatteryPanel : MonoBehaviour
+{
+    [SerializeField] private List<GameObject> sockets;
+    private Dictionary<GameObject, IXRSelectInteractable> socketsAndBatteries = new Dictionary<GameObject, IXRSelectInteractable>();
+    [SerializeField] private int batteriesIn;
+
+    private System.Collections.IEnumerator TestRun()
+    {
+        yield return new WaitForSeconds(10);
+
+        SpendBattery();
+    }
+
+
+    private void OnEnable()
+    {
+        LowerFencePart.UseBattery += SpendBattery;
+    }
+
+    private void OnDisable()
+    {
+        LowerFencePart.UseBattery -= SpendBattery;
+    }
+
+    private void SpendBattery()
+    {
+        GameObject chosen = sockets[Random.Range(0, sockets.Count)];
+
+        GameObject battery = socketsAndBatteries[chosen].transform.gameObject;
+        XRSocketInteractor socket = chosen.GetComponent<XRSocketInteractor>();
+        socket.interactionManager.SelectExit(socket, socketsAndBatteries[chosen]);
+        Destroy(battery);
+    }
+
+    public void SocketSelect(GameObject socketOwner)
+    {
+        XRSocketInteractor socket = socketOwner.GetComponent<XRSocketInteractor>();
+
+        IXRSelectInteractable interactable = socket.GetOldestInteractableSelected();
+
+        if (interactable.transform.gameObject.name.Contains("Battery"))
+        {
+            sockets.Add(socketOwner);
+            socketsAndBatteries.Add(socketOwner, interactable);
+            batteriesIn++;
+
+            //StartCoroutine(TestRun());
+        }
+        else
+        {
+            socket.interactionManager.SelectExit(socket, interactable);
+        }
+    }
+
+    public void SocketExit(GameObject socketOwner)
+    {
+        if (sockets.Contains(socketOwner))
+        {
+            sockets.Remove(socketOwner);
+            socketsAndBatteries.Remove(socketOwner);
+            batteriesIn--;
+        }
+    }
+}

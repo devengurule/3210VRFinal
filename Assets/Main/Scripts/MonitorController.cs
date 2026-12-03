@@ -22,6 +22,7 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private GameObject returnButton;
     [SerializeField] private Dictionary<CameraID, Material> cameraMaterial;
     [SerializeField] private Dictionary<CameraID, Transform> teleportTransform;
+    [SerializeField] private GameObject cameraGroup;
 
     [Header("Shop Stuff")]
     [SerializeField] private MeshRenderer shopMonitor;
@@ -38,6 +39,7 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private GameObject batteryPrefab;
     [SerializeField] private Transform spawnPosition;
     [SerializeField] private float spawnOffset;
+    [SerializeField] private GameObject shopGroup;
 
     private enum CurrentItem
     {
@@ -91,6 +93,18 @@ public class MonitorController : MonoBehaviour
         CameraButton.onPressed += MonitorButtonPressed;
         ReturnButton.onPressed += ReturnButtonPressed;
         transitioner.FadeEnded += TransitionedToBlack;
+    }
+
+    private void OnEnable()
+    {
+        DayManager.AnnounceShiftStart += SwitchToCameras;
+        DayManager.AnnounceShiftEnd += SwitchToShop;
+    }
+
+    private void OnDisable()
+    {
+        DayManager.AnnounceShiftStart -= SwitchToCameras;
+        DayManager.AnnounceShiftEnd -= SwitchToShop;
     }
 
     private void OnDestroy()
@@ -261,5 +275,19 @@ public class MonitorController : MonoBehaviour
         }
 
         ClearPurchase();
+    }
+
+    private void SwitchToShop()
+    {
+        mode = MonitorMode.shop;
+        cameraGroup.SetActive(false);
+        shopGroup.SetActive(true);
+    }
+
+    private void SwitchToCameras()
+    {
+        mode = MonitorMode.camera;
+        cameraGroup.SetActive(true);
+        shopGroup.SetActive(false);
     }
 }
