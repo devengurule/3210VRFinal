@@ -31,6 +31,12 @@ public class LowerFencePart : MonoBehaviour
             upperPosition = transform.position.y + jointLimit;
             lowerPosition = transform.position.y - jointLimit;
         }
+
+        // Set position to equal the limit
+        transform.position = new(transform.position.x, lowerPosition, transform.position.z);
+
+        // Call fence props to realign themselves
+        FenceMoving?.Invoke();
     }
 
     private void OnEnable()

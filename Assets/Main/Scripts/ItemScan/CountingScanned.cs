@@ -1,21 +1,20 @@
-using System.Collections.Generic;
+using System;
 using TMPro;
 using UnityEngine;
 
 public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
 {
-    int currentValue = 0;
-    int totalValue = 0;
-    string currentName;
+    public static event Action<int> CustomerOrderCompleted;
 
-    TextMeshPro textObject;
+    private int currentValue = 0;
+    private int totalValue = 0;
+    private string currentName;
+    private TMP_Text textObject;
 
     void Start()
     {
         // This gets the text component.
-        textObject = GetComponent<TextMeshPro>();
-
-      
+        textObject = GetComponent<TMP_Text>();
     }
 
     public void ObjectScanned()
@@ -40,13 +39,15 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
 
     public void OrderCompleted()
     {
+        CustomerOrderCompleted?.Invoke(currentValue);
+
         currentValue = 0;
         totalValue = 0;
         currentName = "";
         textObject.text = "Order Finished";
 
         // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = FindObjectsOfType<ItemType>();
+        MonoBehaviour[] allScripts = FindObjectsByType<ItemType>();
 
         for (int i = 0; i < allScripts.Length; i++)
         {

@@ -10,6 +10,7 @@ public class SettingTargetAI : MonoBehaviour, I_Items
     {
         SetTargets();
     }
+
     public void SetTargets()
     {
 
@@ -29,22 +30,16 @@ public class SettingTargetAI : MonoBehaviour, I_Items
             }
             if (allScripts[i].tag == "Target Spots")
             {
-                Debug.Log(targetNames[amountTargets]);
                 agent.BlackboardReference.SetVariableValue(targetNames[amountTargets], allScripts[i].gameObject);
                 amountTargets += 1;
             }
         }
-
-
-
-       
     }
 
     public void AllItemsScanned()
     {
         agent.BlackboardReference.SetVariableValue("CustomerOrderComplete", true);
     }
-
 
     // keep empty
     public void ItemsSpawned(int iAmount)

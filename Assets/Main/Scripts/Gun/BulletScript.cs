@@ -13,7 +13,7 @@ public class BulletScript : MonoBehaviour
         StartCoroutine(TimeOut());
 
         // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = FindObjectsOfType<MonoBehaviour>();
+        MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
 
         for (int i = 0; i < allScripts.Length; i++)
         {

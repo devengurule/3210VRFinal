@@ -64,23 +64,13 @@ public class DayManager : MonoBehaviour
         timerStateFinished = false;
         isMorning = true;
 
-        try
-        {
-            AnnounceShiftEnd.Invoke();
-            Debug.Log("[DayManager] - You have officially ended the day and returned to morning");
-        }
-        catch (Exception) { }
+        AnnounceShiftEnd?.Invoke();
     }
 
     private void StartDay()
     {
         isMorning = false;
 
-        try
-        {
-            AnnounceShiftStart.Invoke();
-            Debug.Log("[DayManager] - You have officially started the day");
-        }
-        catch (Exception) { }
+        AnnounceShiftStart?.Invoke();
     }
 }

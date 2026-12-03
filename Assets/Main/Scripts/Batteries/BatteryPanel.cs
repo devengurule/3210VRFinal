@@ -9,14 +9,6 @@ public class BatteryPanel : MonoBehaviour
     private Dictionary<GameObject, IXRSelectInteractable> socketsAndBatteries = new Dictionary<GameObject, IXRSelectInteractable>();
     [SerializeField] private int batteriesIn;
 
-    private System.Collections.IEnumerator TestRun()
-    {
-        yield return new WaitForSeconds(10);
-
-        SpendBattery();
-    }
-
-
     private void OnEnable()
     {
         LowerFencePart.UseBattery += SpendBattery;
@@ -29,11 +21,12 @@ public class BatteryPanel : MonoBehaviour
 
     private void SpendBattery()
     {
-        GameObject chosen = sockets[Random.Range(0, sockets.Count)];
-
+        GameObject chosen = sockets[Random.Range(0, sockets.Count - 1)];
         GameObject battery = socketsAndBatteries[chosen].transform.gameObject;
+
         XRSocketInteractor socket = chosen.GetComponent<XRSocketInteractor>();
         socket.interactionManager.SelectExit(socket, socketsAndBatteries[chosen]);
+
         Destroy(battery);
     }
 
@@ -48,8 +41,6 @@ public class BatteryPanel : MonoBehaviour
             sockets.Add(socketOwner);
             socketsAndBatteries.Add(socketOwner, interactable);
             batteriesIn++;
-
-            //StartCoroutine(TestRun());
         }
         else
         {

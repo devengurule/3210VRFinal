@@ -3,7 +3,12 @@ using UnityEngine;
 
 public class TimerDisplayDigital : MonoBehaviour
 {
-    private TextMeshProUGUI tmPro;
+    private TMP_Text tmPro;
+
+    private void Awake()
+    {
+        tmPro = GetComponent<TMP_Text>();
+    }
 
     private void OnEnable()
     {
@@ -13,11 +18,6 @@ public class TimerDisplayDigital : MonoBehaviour
     private void OnDisable()
     {
         TimerScript.AnnounceTimeDigital -= UpdateText;
-    }
-
-    private void Start()
-    {
-        tmPro = GetComponent<TextMeshProUGUI>();
     }
 
     private void UpdateText(string text)

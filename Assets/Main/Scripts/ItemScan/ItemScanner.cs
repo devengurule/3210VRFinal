@@ -1,10 +1,10 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemScanner : MonoBehaviour
 {
     [Header("Detection Settings")]
     [SerializeField] private string hitObject;
+    [SerializeField] private Transform scanOrigin;
     public Transform target;
 
     [SerializeField] private LayerMask layerMask = Physics.DefaultRaycastLayers;
@@ -18,13 +18,12 @@ public class ItemScanner : MonoBehaviour
 
         
         if (Physics.Linecast(
-            transform.position,
+            scanOrigin.position,
             target.position,
             out RaycastHit hit,
             layerMask,
             queryTriggerInteraction))
         {
-            Debug.Log("scanned");
 
             // This makes sure the hit object has the correct tag.
             if (string.IsNullOrEmpty(hitObject) ||

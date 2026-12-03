@@ -15,6 +15,18 @@ public enum CameraID
 
 public class MonitorController : MonoBehaviour
 {
+    private enum CurrentItem
+    {
+        bullet,
+        battery
+    }
+
+    private enum MonitorMode
+    {
+        camera,
+        shop
+    }
+
     [SerializeField] private XROrigin xrorigin;
 
     [Header("Camera Stuff")]
@@ -30,9 +42,13 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private GameObject batteryHighlight;
     [SerializeField] private TMP_Text bulletAmountPreview;
     [SerializeField] private TMP_Text bulletMaxAmountPreview;
+    [SerializeField] private TMP_Text bulletPriceText;
     [SerializeField] private TMP_Text batteryAmountPreview;
     [SerializeField] private TMP_Text batteryMaxAmountPreview;
+    [SerializeField] private TMP_Text batteryPriceText;
     [SerializeField] private TMP_Text totalAmountPreview;
+    [SerializeField] private TMP_Text currentMoney;
+    [SerializeField] private int currentTotalMoney;
     [SerializeField] private int MaxBattery;
     [SerializeField] private int MaxBullet;
     [SerializeField] private GameObject bulletPrefab;
@@ -41,27 +57,23 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private float spawnOffset;
     [SerializeField] private GameObject shopGroup;
 
-    private enum CurrentItem
-    {
-        bullet,
-        battery
-    }
-
-    private enum MonitorMode
-    {
-        camera,
-        shop
-    }
+    [SerializeField] private int bulletPrice = 100;
+    [SerializeField] private int batteryPrice = 200;
 
     private CurrentItem currentItem = CurrentItem.bullet;
     private int totalBatteryItems = 0;
     private int totalBulletItems = 0;
-    private const int BULLET_PRICE = 100;
-    private const int BATTERY_PRICE = 500;
     private TransitionController transitioner;
     private CameraID currentCamera;
     private MonitorMode mode;
     private Transform currentPlayerTransform;
+    private int totalPreviewMoney = 0;
+
+    private void Awake()
+    {
+        DayManager.AnnounceShiftStart += SwitchToCameras;
+        DayManager.AnnounceShiftEnd += SwitchToShop;
+    }
 
     private void Start()
     {
@@ -76,6 +88,11 @@ public class MonitorController : MonoBehaviour
 
         bulletHighlight.SetActive(currentItem == CurrentItem.bullet);
         batteryHighlight.SetActive(currentItem == CurrentItem.battery);
+
+        batteryPriceText.text = batteryPrice.ToString();
+        bulletPriceText.text = bulletPrice.ToString();
+
+        currentMoney.text = currentTotalMoney.ToString();
 
         mode = MonitorMode.camera;
 
@@ -93,18 +110,7 @@ public class MonitorController : MonoBehaviour
         CameraButton.onPressed += MonitorButtonPressed;
         ReturnButton.onPressed += ReturnButtonPressed;
         transitioner.FadeEnded += TransitionedToBlack;
-    }
-
-    private void OnEnable()
-    {
-        DayManager.AnnounceShiftStart += SwitchToCameras;
-        DayManager.AnnounceShiftEnd += SwitchToShop;
-    }
-
-    private void OnDisable()
-    {
-        DayManager.AnnounceShiftStart -= SwitchToCameras;
-        DayManager.AnnounceShiftEnd -= SwitchToShop;
+        CountingScanned.CustomerOrderCompleted += OnCustomerOrderCompleted;
     }
 
     private void OnDestroy()
@@ -113,6 +119,10 @@ public class MonitorController : MonoBehaviour
         CameraButton.onPressed -= MonitorButtonPressed;
         ReturnButton.onPressed -= ReturnButtonPressed;
         transitioner.FadeEnded -= TransitionedToBlack;
+        CountingScanned.CustomerOrderCompleted -= OnCustomerOrderCompleted;
+
+        DayManager.AnnounceShiftStart -= SwitchToCameras;
+        DayManager.AnnounceShiftEnd -= SwitchToShop;
     }
 
     private void MonitorButtonPressed(CameraID id)
@@ -152,6 +162,11 @@ public class MonitorController : MonoBehaviour
         TeleportPlayer();
     }
 
+    private void OnCustomerOrderCompleted(int value)
+    {
+        currentTotalMoney += value;
+    }
+
     private void TeleportPlayerSequence(Transform position)
     {
         // Return if the players transform is equal to the selected transform
@@ -181,9 +196,11 @@ public class MonitorController : MonoBehaviour
 
     private int UpdateTotal()
     {
-        totalAmountPreview.text = ((totalBatteryItems * BATTERY_PRICE) + (totalBulletItems * BULLET_PRICE)).ToString();
+        totalPreviewMoney = (totalBatteryItems * batteryPrice) + (totalBulletItems * bulletPrice);
 
-        return (totalBatteryItems * BATTERY_PRICE) + (totalBulletItems * BULLET_PRICE);
+        totalAmountPreview.text = totalPreviewMoney.ToString();
+
+        return (totalBatteryItems * batteryPrice) + (totalBulletItems * bulletPrice);
     }
 
     public void SwitchItem()
@@ -236,6 +253,8 @@ public class MonitorController : MonoBehaviour
 
     public void ClearPurchase()
     {
+        totalPreviewMoney = 0;
+
         totalBatteryItems = 0;
         batteryAmountPreview.text = totalBatteryItems.ToString();
 
@@ -248,6 +267,10 @@ public class MonitorController : MonoBehaviour
     public void CompletePurchase()
     {
         if (mode != MonitorMode.shop) return;
+
+        currentTotalMoney -= totalPreviewMoney;
+
+        if (currentTotalMoney < 0) return;
 
         StartCoroutine(SpawnItems());
     }

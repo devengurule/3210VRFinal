@@ -10,7 +10,7 @@ public class SpawningCustomer : MonoBehaviour, I_Items
     public void SpawnCustomer()
     {
 
-        MonoBehaviour[] allScripts = FindObjectsOfType<SettingTargetAI>();
+        MonoBehaviour[] allScripts = FindObjectsByType<SettingTargetAI>();
         if (allScripts != null)
         {
             for (int i = 0; i < allScripts.Length; i++)

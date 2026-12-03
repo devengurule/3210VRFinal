@@ -14,7 +14,7 @@ public class CustomerExitAction : Action
     protected override Status OnStart()
     {
         // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = Object.FindObjectsOfType<MonoBehaviour>();
+        MonoBehaviour[] allScripts = Object.FindObjectsByType<MonoBehaviour>();
 
         for (int i = 0; i < allScripts.Length; i++)
         {

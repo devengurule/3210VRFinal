@@ -47,7 +47,6 @@ public class TimerScript : MonoBehaviour
         }
 
         ResetTimer();
-        //StartTimer();
 
         if (displayInUniverse)
         {
@@ -98,17 +97,9 @@ public class TimerScript : MonoBehaviour
 
     private void TimeIsUp()
     {
-        Debug.Log("Time!");
         StopTimer();
 
-        try
-        {
-            AnnounceTimeCompletion.Invoke();
-        }
-        catch (Exception e)
-        {
-            Debug.LogWarning("Problem in the Timer Script. Message: " + e.Message);
-        }
+        AnnounceTimeCompletion?.Invoke();
     }    
 
     private void CalculateMultiplier()
@@ -128,23 +119,9 @@ public class TimerScript : MonoBehaviour
 
     private void AnnounceTime(int universeTime)
     {
-        try
-        {
-            if (returnDigital) AnnounceTimeDigital.Invoke(FormatInUniverse(universeTime));
-        }
-        catch (Exception e)
-        {
-            Debug.LogWarning("Problem in the Timer Script. Message: " + e.Message);
-        }
+        if (returnDigital) AnnounceTimeDigital?.Invoke(FormatInUniverse(universeTime));
 
-        try
-        {
-            if (returnAnalog) AnnounceTimeAnalog.Invoke(FormatIntoDegrees(universeTime));
-        }
-        catch (Exception e)
-        {
-            Debug.LogWarning("Problem in the Timer Script. Message: " + e.Message);
-        }
+        if (returnAnalog) AnnounceTimeAnalog?.Invoke(FormatIntoDegrees(universeTime));
     }
 
     private string FormatInUniverse(int timeToFormat)
