@@ -175,9 +175,10 @@ GameObject:
   - component: {fileID: 9046241677867062624}
   - component: {fileID: 1542467489063969511}
   - component: {fileID: 7150223982783174982}
+  - component: {fileID: 2255909953165793357}
   m_Layer: 0
   m_Name: NPC
-  m_TagString: Untagged
+  m_TagString: Targeted
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -365,6 +366,23 @@ MonoBehaviour:
           m_Value1: 9119108770664902202
         Name: RegisterTarget
         m_Value: {fileID: 0}
+--- !u!114 &2255909953165793357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8820034416029787539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f1e1449a406114cbdce76054d69ba9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingTargetAI
+  agent: {fileID: 7150223982783174982}
+  targetNames:
+  - Target1
+  - Target2
+  - Target3
 --- !u!1001 &51598895057619542
 PrefabInstance:
   m_ObjectHideFlags: 0

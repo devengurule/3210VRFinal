@@ -1,24 +1,45 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BulletScript : MonoBehaviour
 {
     [SerializeField] private float bulletSpeed;
+    private List<I_Items> m_AllTrackingSpawns = new List<I_Items>();
 
     private void Start()
     {
         StartCoroutine(TimeOut());
+        // This finds all objects that use the scan interface.
+        MonoBehaviour[] allScripts = FindObjectsOfType<MonoBehaviour>();
+
+        for (int i = 0; i < allScripts.Length; i++)
+        {
+            if (allScripts[i] is I_Items && allScripts[i] != this)
+                m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.name == "NPC") //Name is temporary just in case either of you are using a tag
+      
+        if (collision.gameObject.tag == "Targeted") //Name is temporary just in case either of you are using a tag
         {
             Destroy(collision.gameObject);
+
+            for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
+            {
+                m_AllTrackingSpawns[i].AllItemsScanned();
+            }
+
+            StopAllCoroutines();
+            Destroy(gameObject);
+
         }
 
-        StopAllCoroutines();
-        Destroy(gameObject);
+
+
+
     }
 
     private IEnumerator TimeOut()

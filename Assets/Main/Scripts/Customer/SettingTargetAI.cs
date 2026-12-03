@@ -1,6 +1,6 @@
 using UnityEngine;
 using Unity.Behavior;
-public class SettingTargetAI : MonoBehaviour
+public class SettingTargetAI : MonoBehaviour, I_Items
 {
     [SerializeField] private BehaviorGraphAgent agent;
     [SerializeField] private string []targetNames;
@@ -38,5 +38,17 @@ public class SettingTargetAI : MonoBehaviour
 
 
        
+    }
+
+    public void AllItemsScanned()
+    {
+        agent.BlackboardReference.SetVariableValue("CustomerOrderComplete", true);
+    }
+
+
+    // keep empty
+    public void ItemsSpawned(int iAmount)
+    {
+
     }
 }
