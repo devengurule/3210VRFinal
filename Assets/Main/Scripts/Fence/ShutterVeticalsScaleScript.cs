@@ -5,8 +5,7 @@ public class ShutterVeticalsScaleScript : MonoBehaviour
     [SerializeField] private Transform topAnchor;
 
     private float distanceForScale1;
-    private bool scale = false;
-
+    
     private void Start()
     {
         distanceForScale1 = (topAnchor.position.y - transform.position.y) / transform.localScale.y;
