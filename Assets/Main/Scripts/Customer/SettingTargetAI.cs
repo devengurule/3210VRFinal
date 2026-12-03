@@ -13,7 +13,7 @@ public class SettingTargetAI : MonoBehaviour, I_Items
     public void SetTargets()
     {
 
-        MonoBehaviour[] allScripts = FindObjectsOfType<MonoBehaviour>();
+        MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
 
         for (int i = 0; i < allScripts.Length; i++)
         {
