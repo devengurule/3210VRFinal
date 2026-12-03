@@ -24,6 +24,8 @@ public class BulletScript : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (collision.gameObject.tag == "Gun") return;
+
         if (collision.gameObject.name.Contains("NPC")) //Name is temporary just in case either of you are using a tag
         {
             Destroy(collision.gameObject);

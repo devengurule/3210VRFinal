@@ -5,10 +5,29 @@ public class SpawningCustomer : MonoBehaviour, I_Items
     [SerializeField] private Transform spawnLocation;
     [SerializeField] private GameObject spawnCustomer;
 
+    private bool canSpawnNPC;
 
+    private void OnEnable()
+    {
+        DayManager.AnnounceShiftStart += SpawnCustomer;
+        DayManager.AnnounceShiftEnd += StopSpawningCustomer;
+
+    }
+
+    private void OnDisable()
+    {
+        DayManager.AnnounceShiftStart -= SpawnCustomer;
+        DayManager.AnnounceShiftEnd -= StopSpawningCustomer;
+    }
+
+    private void StopSpawningCustomer()
+    {
+        canSpawnNPC = false;
+    }
 
     public void SpawnCustomer()
     {
+        canSpawnNPC = true;
 
         MonoBehaviour[] allScripts = FindObjectsByType<SettingTargetAI>();
         if (allScripts != null)
@@ -25,6 +44,7 @@ public class SpawningCustomer : MonoBehaviour, I_Items
             Quaternion.identity
         );
     }
+
     public void AllItemsScanned()
     {
        
@@ -39,6 +59,6 @@ public class SpawningCustomer : MonoBehaviour, I_Items
 
     public void CustomerExited()
     {
-        SpawnCustomer();
+        if (canSpawnNPC) SpawnCustomer();
     }
 }
