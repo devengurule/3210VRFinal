@@ -51,4 +51,9 @@ public class SettingTargetAI : MonoBehaviour, I_Items
     {
 
     }
+
+    public void CustomerExited()
+    {
+
+    }
 }

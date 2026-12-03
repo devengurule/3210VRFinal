@@ -27,7 +27,7 @@ public class SpawningCustomer : MonoBehaviour, I_Items
     }
     public void AllItemsScanned()
     {
-        SpawnCustomer();
+       
     }
 
 
@@ -35,5 +35,10 @@ public class SpawningCustomer : MonoBehaviour, I_Items
     public void ItemsSpawned(int iAmount)
     {
 
+    }
+
+    public void CustomerExited()
+    {
+        SpawnCustomer();
     }
 }

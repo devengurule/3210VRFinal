@@ -18,6 +18,8 @@ public interface I_Items
 
     public void ItemsSpawned(int iAmount);
     public void AllItemsScanned();
+
+    public void CustomerExited();
 }
 
 public interface I_Customer

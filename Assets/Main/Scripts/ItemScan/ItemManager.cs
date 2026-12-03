@@ -37,9 +37,20 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
     public void SendingScannedValues(int iP, string iN)
     {
         scannedItems += 1;
-        Debug.Log(scannedItems);
+        Debug.Log("scanned"+ scannedItems + "Spawned" + spawnedItems);
+
         if (scannedItems >= spawnedItems)
         {
+
+            // This finds all objects that use the scan interface.
+            MonoBehaviour[] allScripts = FindObjectsOfType<MonoBehaviour>();
+
+            for (int i = 0; i < allScripts.Length; i++)
+            {
+                if (allScripts[i] is I_Items && allScripts[i] != this)
+                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+            }
+
             for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
                 m_AllTrackingSpawns[i].AllItemsScanned();
@@ -59,7 +70,14 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
     // keep empty
     public void AllItemsScanned()
     {
+        spawnedItems = 0;
+        scannedItems = 0;
+    }
 
+    public void CustomerExited()
+    {
+        spawnedItems = 0;
+        scannedItems = 0;
     }
 
 }

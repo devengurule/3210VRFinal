@@ -29,7 +29,7 @@ public class BulletScript : MonoBehaviour
 
             for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
-                m_AllTrackingSpawns[i].AllItemsScanned();
+                m_AllTrackingSpawns[i].CustomerExited();
             }
 
             StopAllCoroutines();
