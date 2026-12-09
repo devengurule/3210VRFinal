@@ -33,7 +33,7 @@ public class ActivateZombie : MonoBehaviour, I_Items
         while (time < zduration)
         {
             time += Time.deltaTime;
-            Debug.Log("duration"+zduration + "timeleft" + time);
+            Debug.Log("duration"+ zduration + "timeleft" + time);
             yield return null;
         }
 
@@ -44,7 +44,7 @@ public class ActivateZombie : MonoBehaviour, I_Items
     public void ItemsSpawned(int iAmount)
     {
         if (!customerisZombie) return;
-        StartCoroutine(ZombieTransformTimer());
+        zombietimerRoutine = StartCoroutine(ZombieTransformTimer());
     }
 
     // keep empty

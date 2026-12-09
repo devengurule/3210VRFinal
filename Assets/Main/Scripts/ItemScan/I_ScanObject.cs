@@ -25,4 +25,6 @@ public interface I_Items
 public interface I_Customer
 {
     public void CustomerDropOff();
+
+    public void CustomerAtShelf(E_ShelfTypes st);
 }

@@ -59,4 +59,11 @@ public class DropOffItems : MonoBehaviour, I_Customer
     {
         SpawnItem();
     }
+    
+
+    // keep empty
+    public void CustomerAtShelf(E_ShelfTypes st)
+    {
+
+    }
 }

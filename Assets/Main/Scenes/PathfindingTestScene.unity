@@ -3804,12 +3804,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 525359952}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.556, y: 1.194, z: -1.131}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1445742502}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &525359954
 MonoBehaviour:
@@ -3823,12 +3823,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e0a60e8db603c40aa5366a6fad3ef1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropOffItems
-  spawnLocation: {fileID: 525359953}
+  spawnLocation: {fileID: 1445742502}
   spawnItem: {fileID: 5541892829712759393, guid: b02ae457502621d478646b0908f4b58a, type: 3}
   scannableItems:
   - {fileID: 11400000, guid: 848739d611544d641a0c867575bc4f60, type: 2}
   - {fileID: 11400000, guid: e5137ce4f5deb8247adeed36a09d7e10, type: 2}
-  howManyItems: 1
+  howManyItems: 4
 --- !u!1 &543756404
 GameObject:
   m_ObjectHideFlags: 0
@@ -6390,9 +6390,13 @@ MonoBehaviour:
   batteryHighlight: {fileID: 0}
   bulletAmountPreview: {fileID: 0}
   bulletMaxAmountPreview: {fileID: 0}
+  bulletPriceText: {fileID: 0}
   batteryAmountPreview: {fileID: 0}
   batteryMaxAmountPreview: {fileID: 0}
+  batteryPriceText: {fileID: 0}
   totalAmountPreview: {fileID: 0}
+  currentMoney: {fileID: 0}
+  currentTotalMoney: 0
   MaxBattery: 0
   MaxBullet: 0
   bulletPrefab: {fileID: 0}
@@ -6400,6 +6404,8 @@ MonoBehaviour:
   spawnPosition: {fileID: 0}
   spawnOffset: 0
   shopGroup: {fileID: 0}
+  bulletPrice: 100
+  batteryPrice: 200
 --- !u!1 &1012887550
 GameObject:
   m_ObjectHideFlags: 0
@@ -9009,6 +9015,51 @@ Transform:
   - {fileID: 1971049418}
   m_Father: {fileID: 699548756}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1445742501
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1445742502}
+  - component: {fileID: 1445742503}
+  m_Layer: 0
+  m_Name: CustomerController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1445742502
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445742501}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.847, y: 1.164, z: 2.884}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 525359953}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1445742503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445742501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9dfc002c920ea041b9447f8d0116979, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerShelfInteract
 --- !u!1 &1460767471
 GameObject:
   m_ObjectHideFlags: 0
@@ -13771,8 +13822,8 @@ SceneRoots:
   - {fileID: 387312734}
   - {fileID: 2092701619}
   - {fileID: 874137447}
-  - {fileID: 525359953}
   - {fileID: 1616989000}
   - {fileID: 984000604}
   - {fileID: 351892651}
   - {fileID: 200765182}
+  - {fileID: 1445742502}
