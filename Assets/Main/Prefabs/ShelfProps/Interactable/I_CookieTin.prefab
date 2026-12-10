@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6422180331851256902}
   - component: {fileID: 7416777706555273589}
   m_Layer: 6
-  m_Name: CookieTin
+  m_Name: I_CookieTin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

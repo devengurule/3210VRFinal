@@ -5,12 +5,18 @@ using Random = UnityEngine.Random;
 
 public class RestockingController : MonoBehaviour
 {
-    private enum StockingProgress
+    private enum AisleID
     {
-        group1,
-        group2,
-        group3,
-        group4
+        a1,
+        a2
+    }
+
+    private enum StockingState
+    {
+        s1,
+        s2,
+        s3,
+        s4
     }
 
     [Header("Props")]
@@ -20,15 +26,15 @@ public class RestockingController : MonoBehaviour
     [Header("A1 Things")]
     [SerializeField] private GameObject a1Basket;
     [SerializeField] private Transform a1SpawnPos;
-    [SerializeField] private Dictionary<StockingProgress, GameObject> a1RestockedProps;
+    [SerializeField] private List<GameObject> a1RestockedProps;
 
 
     [Header("A2 Things")]
     [SerializeField] private GameObject a2Basket;
     [SerializeField] private Transform a2SpawnPos;
-    [SerializeField] private Dictionary<StockingProgress, GameObject> a2RestockedProps;
+    [SerializeField] private List<GameObject> a2RestockedProps;
 
-    private CameraID currentAisleSelected;
+    private AisleID currentAisleSelected;
     private TransitionController transitioner;
 
     private void Start()
@@ -42,30 +48,40 @@ public class RestockingController : MonoBehaviour
         MonitorController.OnCameraChanged += ToggleBaskets;
     }
 
-
     private void StartStockingSequence(float alphaTarget)
     {
         if (alphaTarget != 1) return;
 
-        if (currentAisleSelected == CameraID.batteryCam || currentAisleSelected == CameraID.registerCam) return;
+        switch (currentAisleSelected)
+        {
+            case AisleID.a1:
 
+                StartCoroutine(SpawnStockingProps(a1SpawnPos, GetStockingAmount(currentAisleSelected)));
 
+                break;
+            case AisleID.a2:
 
+                StartCoroutine(SpawnStockingProps(a2SpawnPos, GetStockingAmount(currentAisleSelected)));
+
+                break;
+        }
     }
 
     private void ToggleBaskets(CameraID camID)
     {
-        currentAisleSelected = camID;
-
         switch (camID)
         {
             case CameraID.a1Cam:
+
+                currentAisleSelected = AisleID.a1;
 
                 a1Basket.SetActive(true);
                 a2Basket.SetActive(false);
 
                 break;
             case CameraID.a2Cam:
+
+                currentAisleSelected = AisleID.a2;
 
                 a1Basket.SetActive(false);
                 a2Basket.SetActive(true);
@@ -86,5 +102,32 @@ public class RestockingController : MonoBehaviour
 
             yield return null;
         }
+    }
+
+    private int GetStockingAmount(AisleID aisle)
+    {
+        
+
+        //int restockCount = 0;
+
+        //List<GameObject> stockingGroups = null;
+
+        //if (currentAisleSelected == AisleID.a1) stockingGroups = a1RestockedProps;
+        //else if (currentAisleSelected == AisleID.a2) stockingGroups = a2RestockedProps;
+
+        //if (stockingGroups == null) return 0;
+
+        //foreach (GameObject stock in stockingGroups)
+        //{
+        //    if (stock.activeSelf == true) restockCount++;
+        //    else continue;
+        //}
+
+        //return 4 - restockCount;
+    }
+
+    private void ResolveStockingState(AisleID id, StockingState state)
+    {
+        
     }
 }

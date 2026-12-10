@@ -3134,8 +3134,8 @@ PrefabInstance:
       value: BooksProbably (20)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3331,8 +3331,8 @@ PrefabInstance:
       value: Wata (6)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5794,8 +5794,8 @@ PrefabInstance:
       value: BooksProbably (26)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -7733,8 +7733,8 @@ PrefabInstance:
       value: Wata (10)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -11310,8 +11310,8 @@ PrefabInstance:
       value: BooksProbably (34)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -12166,8 +12166,8 @@ PrefabInstance:
       value: Wata (16)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -12208,6 +12208,14 @@ PrefabInstance:
     - target: {fileID: 1149311124231024427, guid: f7fe17ce5f555794894bb361585c1237, type: 3}
       propertyPath: m_Name
       value: AllShelfProps
+      objectReference: {fileID: 0}
+    - target: {fileID: 1381902140985809930, guid: f7fe17ce5f555794894bb361585c1237, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1381902140985809930, guid: f7fe17ce5f555794894bb361585c1237, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1590957895504256775, guid: f7fe17ce5f555794894bb361585c1237, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12859,8 +12867,8 @@ PrefabInstance:
       value: BooksProbably (10)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -14746,8 +14754,8 @@ PrefabInstance:
       value: BooksProbably (25)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -14896,8 +14904,8 @@ PrefabInstance:
       value: Wata (13)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15189,8 +15197,8 @@ PrefabInstance:
       value: BooksProbably (33)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15704,7 +15712,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &778465016
 Transform:
   m_ObjectHideFlags: 0
@@ -16511,8 +16519,8 @@ PrefabInstance:
       value: Wata (12)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17255,8 +17263,8 @@ PrefabInstance:
       value: Wata (14)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17879,8 +17887,8 @@ PrefabInstance:
       value: Wata
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17955,8 +17963,8 @@ PrefabInstance:
       value: BooksProbably (3)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -19717,8 +19725,8 @@ PrefabInstance:
       value: BooksProbably (5)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -19931,8 +19939,8 @@ PrefabInstance:
       value: BooksProbably (21)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -23444,8 +23452,8 @@ PrefabInstance:
       value: Wata (7)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -25024,8 +25032,8 @@ PrefabInstance:
       value: BooksProbably (29)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -25100,8 +25108,8 @@ PrefabInstance:
       value: BooksProbably (24)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -25126,7 +25134,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1143044056
 Transform:
   m_ObjectHideFlags: 0
@@ -25712,8 +25720,8 @@ PrefabInstance:
       value: BooksProbably (31)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -26280,8 +26288,8 @@ PrefabInstance:
       value: BooksProbably (23)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -26707,8 +26715,8 @@ PrefabInstance:
       value: Wata (8)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -29011,8 +29019,8 @@ PrefabInstance:
       value: BooksProbably (9)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -29087,8 +29095,8 @@ PrefabInstance:
       value: BooksProbably (1)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -30796,8 +30804,8 @@ PrefabInstance:
       value: Wata (15)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -31092,8 +31100,8 @@ PrefabInstance:
       value: BooksProbably (32)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -31452,8 +31460,8 @@ PrefabInstance:
       value: Wata (5)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -32164,7 +32172,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 33126044}
+  m_Mesh: {fileID: 1282033717}
 --- !u!33 &1480593147
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -32740,14 +32748,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RestockingController
   stockingProps:
-  - {fileID: 4108227591127055994, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-  - {fileID: 1773561078313762959, guid: 77049f1e73414a54ab139c7960aa31bf, type: 3}
-  - {fileID: 247740603446642029, guid: 180a0e00e7d667140b7138f1fe293ea2, type: 3}
-  - {fileID: 3886973618388949755, guid: 5a878370a8950a84e907c8d475718a5c, type: 3}
-  - {fileID: 1715943670744944762, guid: 54f12163b1743c641883418ed46c5a96, type: 3}
-  - {fileID: 8409876925378972421, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-  a1Basket: {fileID: 0}
-  a1SpawnPos: {fileID: 0}
+  - {fileID: 4108227591127055994, guid: 30606d2d824478c4e8978228ec9c43d7, type: 3}
+  - {fileID: 1773561078313762959, guid: a82046d13464e6d48ad878ebca742dff, type: 3}
+  - {fileID: 247740603446642029, guid: ac091ceb8f612604291cd3d8eae1b1d8, type: 3}
+  - {fileID: 3886973618388949755, guid: a8981dc81d674224894a0e32ea68ac4e, type: 3}
+  - {fileID: 1715943670744944762, guid: c932b064178bfd94480d0501c39b7f73, type: 3}
+  - {fileID: 8409876925378972421, guid: 51675e4b2e03a8040a539e26ae71d42a, type: 3}
+  spawnOffset: 0.2
+  a1Basket: {fileID: 435710826}
+  a1SpawnPos: {fileID: 778457494}
   a1RestockedProps:
   - key: 0
     value: {fileID: 1760704965}
@@ -32757,8 +32766,8 @@ MonoBehaviour:
     value: {fileID: 1051290246}
   - key: 3
     value: {fileID: 1811796596}
-  a2Basket: {fileID: 0}
-  a2SpawnPos: {fileID: 0}
+  a2Basket: {fileID: 1480593143}
+  a2SpawnPos: {fileID: 1871807276}
   a2RestockedProps:
   - key: 0
     value: {fileID: 485452848}
@@ -33773,8 +33782,8 @@ PrefabInstance:
       value: Wata (1)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -34103,8 +34112,8 @@ PrefabInstance:
       value: BooksProbably (27)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -34851,8 +34860,8 @@ PrefabInstance:
       value: BooksProbably
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -35793,8 +35802,8 @@ PrefabInstance:
       value: BooksProbably (4)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -38234,8 +38243,8 @@ PrefabInstance:
       value: BooksProbably (28)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -38473,8 +38482,8 @@ PrefabInstance:
       value: BooksProbably (22)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -38976,8 +38985,8 @@ PrefabInstance:
       value: Wata (2)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -39131,8 +39140,8 @@ PrefabInstance:
       value: BooksProbably (7)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -39365,8 +39374,8 @@ PrefabInstance:
       value: BooksProbably (2)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -39743,8 +39752,8 @@ PrefabInstance:
       value: BooksProbably (30)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -40411,8 +40420,8 @@ PrefabInstance:
       value: BooksProbably (35)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -40712,8 +40721,8 @@ PrefabInstance:
       value: Wata (17)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -40976,8 +40985,8 @@ PrefabInstance:
       value: Wata (9)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -41052,8 +41061,8 @@ PrefabInstance:
       value: Wata (3)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -42349,8 +42358,8 @@ PrefabInstance:
       value: Wata (4)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -42830,8 +42839,8 @@ PrefabInstance:
       value: BooksProbably (8)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7006887866846213327, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
-    - {fileID: 1331253906787050339, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -43123,8 +43132,8 @@ PrefabInstance:
       value: Wata (11)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 7605650665139264588, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
-    - {fileID: 4108086876857500020, guid: ef236bcf5b27c5347a68cb735368b712, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
