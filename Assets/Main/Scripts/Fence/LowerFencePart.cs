@@ -1,20 +1,25 @@
 using System;
-using System.Collections;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class LowerFencePart : MonoBehaviour
 {
-    [SerializeField] private float limitThreshold;
-    [SerializeField] private float pushSpeed;
     public static event Action FenceMoving;
     public static event Action<bool> IsFenceClosed;
+    public static event Action UseBattery;
+
+    [SerializeField] private float limitThreshold;
+    [SerializeField] private float pushSpeed;
     private Rigidbody rb;
     private ConfigurableJoint joint;
     private float jointLimit;
     private bool isClosed;
     private bool isGrabbed;
+    private bool costsBattery;
+    private bool spendTried;
     private float upperPosition;
     private float lowerPosition;
+    private bool isCharged = true;
 
     private void Awake()
     {
@@ -28,6 +33,32 @@ public class LowerFencePart : MonoBehaviour
             upperPosition = transform.position.y + jointLimit;
             lowerPosition = transform.position.y - jointLimit;
         }
+
+        // Set position to equal the limit
+        transform.position = new(transform.position.x, lowerPosition, transform.position.z);
+
+        // Call fence props to realign themselves
+        FenceMoving?.Invoke();
+    }
+
+    private void OnEnable()
+    {
+        DayManager.AnnounceShiftStart += EnableBatteryCost;
+
+        TimerScript.AnnounceTimeCompletion += DisableBatteryCost;
+
+        BatteryPanel.Charged += FenceCharged;
+        BatteryPanel.NoCharge += DisableFence;
+    }
+
+    private void OnDisable()
+    {
+        DayManager.AnnounceShiftStart -= EnableBatteryCost;
+
+        TimerScript.AnnounceTimeCompletion -= DisableBatteryCost;
+
+        BatteryPanel.Charged -= FenceCharged;
+        BatteryPanel.NoCharge -= DisableFence;
     }
 
     private void FixedUpdate()
@@ -43,6 +74,20 @@ public class LowerFencePart : MonoBehaviour
         FenceMoving?.Invoke();
     }
 
+    private void FenceCharged()
+    {
+        isCharged = true;
+
+        XRGrabInteractable xrGrab = GetComponent<XRGrabInteractable>();
+
+        if (!xrGrab.enabled) xrGrab.enabled = true;
+    }
+
+    private void DisableFence()
+    {
+        isCharged = false;
+    }
+
     private bool CheckAtLimit()
     {
         if (joint == null) return false;
@@ -52,8 +97,25 @@ public class LowerFencePart : MonoBehaviour
         if (lowerLimitDist <= limitThreshold)
         {
             isClosed = true;
+
+            if (!spendTried && isCharged)
+            {
+                spendTried = true;
+                SpendBattery();
+            }
         }
-        else isClosed = false;
+        else
+        {
+            if (!isCharged)
+            {
+                XRGrabInteractable xrGrab = GetComponent<XRGrabInteractable>();
+
+                if (xrGrab.enabled) xrGrab.enabled = false;
+            }
+
+            isClosed = false;
+            spendTried = false;
+        }
 
         return isClosed;
     }
@@ -82,7 +144,7 @@ public class LowerFencePart : MonoBehaviour
         {
             // Set position to equal the limit
             transform.position = new(transform.position.x, yPos, transform.position.z);
-            
+
             // Call fence props to realign themselves
             FenceMoving?.Invoke();
 
@@ -100,6 +162,23 @@ public class LowerFencePart : MonoBehaviour
     private void AnnounceClosedState()
     {
         IsFenceClosed?.Invoke(isClosed);
+    }
+
+    private void EnableBatteryCost()
+    {
+        costsBattery = true;
+    }
+
+    private void DisableBatteryCost()
+    {
+        costsBattery = false;
+    }
+
+    private void SpendBattery()
+    {
+        if (!costsBattery) return;
+
+        UseBattery?.Invoke();
     }
 
     public void ToggleIsGrabbed(bool isBeingGrabbed)

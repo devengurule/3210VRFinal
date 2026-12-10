@@ -6,6 +6,10 @@ TagManager:
   tags:
   - Anchor
   - Targeted
+  - Item
+  - Target Spots
+  - NPC
+  - Gun
   layers:
   - Default
   - TransparentFX

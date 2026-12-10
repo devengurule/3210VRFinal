@@ -12,8 +12,7 @@ public class GunFireScript : MonoBehaviour
 
     public void FireBullet()
     {
-        GameObject bullet = Instantiate(bulletPrefab);
-        bullet.transform.position = bulletSpawnPoint.position;
+        GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.position, Quaternion.identity);
         bullet.GetComponent<Rigidbody>().AddForce(bulletSpawnPoint.forward * bulletForce, ForceMode.Impulse);
 
         if (fireEffect != null) fireEffect.Play();
