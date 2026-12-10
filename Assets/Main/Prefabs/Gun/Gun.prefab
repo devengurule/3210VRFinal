@@ -236,9 +236,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &4175801344607312412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -396,7 +396,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 2709233171168157176, guid: 736d2ab5c14e96a4c80f6305a9125e90, type: 3}
   bulletSpawnPoint: {fileID: 5191173312602973975}
   fireEffect: {fileID: 3365073757406574736}
-  bulletForce: 10
+  bulletForce: 15
 --- !u!1 &5383265913376245241
 GameObject:
   m_ObjectHideFlags: 0

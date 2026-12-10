@@ -261,7 +261,7 @@ GameObject:
   - component: {fileID: 5336509051126722861}
   - component: {fileID: 7807098642820187899}
   - component: {fileID: 2392326778196722773}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -313,7 +313,7 @@ MeshRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 2
+  m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: ae100716ba295c34394bb4ed0d1e098e, type: 2}
@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 4455212314989035188}
   - component: {fileID: 424397204221715224}
   - component: {fileID: 2646823729745955413}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -403,7 +403,7 @@ MeshRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 2
+  m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: a9da778f431e10449b4fb0ac8dbd8c24, type: 2}
