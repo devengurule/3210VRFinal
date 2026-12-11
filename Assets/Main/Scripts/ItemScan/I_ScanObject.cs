@@ -28,3 +28,8 @@ public interface I_Customer
 
     public void CustomerAtShelf(E_ShelfTypes st);
 }
+
+public interface I_Animation
+{
+    public void CustomerChangeanim(string anim);
+}

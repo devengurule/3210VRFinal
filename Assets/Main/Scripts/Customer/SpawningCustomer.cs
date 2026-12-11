@@ -9,6 +9,7 @@ public class SpawningCustomer : MonoBehaviour, I_Items
 
     private void OnEnable()
     {
+        canSpawnNPC = true;
         DayManager.AnnounceShiftStart += SpawnCustomer;
         DayManager.AnnounceShiftEnd += StopSpawningCustomer;
 

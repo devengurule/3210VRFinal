@@ -6,3 +6,9 @@ public enum E_ShelfTypes
     Shelf2, 
     Shelf3,
 }
+
+public enum E_AnimationType
+{
+    Walk,
+    Idle,
+}

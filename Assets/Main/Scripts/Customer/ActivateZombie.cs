@@ -8,7 +8,10 @@ public class ActivateZombie : MonoBehaviour, I_Items
     [SerializeField] private float zombieChance = 40.0f;
     public event Action zombieActivated;
     private Coroutine zombietimerRoutine;
-    
+    [SerializeField] private GameObject zombieChange;
+    [SerializeField] private MonoBehaviour zombieMarker;
+    [SerializeField] private GameObject[] humanChange;
+
     private bool customerisZombie;
 
     void Start()
@@ -16,6 +19,7 @@ public class ActivateZombie : MonoBehaviour, I_Items
         if(UnityEngine.Random.value < zombieChance / 100)
         {
             customerisZombie = true;
+            zombieMarker.enabled = true;
         }
         else
         {
@@ -35,6 +39,13 @@ public class ActivateZombie : MonoBehaviour, I_Items
             time += Time.deltaTime;
             Debug.Log("duration"+ zduration + "timeleft" + time);
             yield return null;
+        }
+
+        zombieChange.SetActive(true);
+
+        for (int i = 0; i < humanChange.Length; i++)
+        {
+            humanChange[i].SetActive(false);
         }
 
         Debug.Log("activated zombie mode");
