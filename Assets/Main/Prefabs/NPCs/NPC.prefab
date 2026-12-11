@@ -273,8 +273,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActivateZombie
   zombieDuration: 60
   zombieChance: 40
+  zombieDeathTimer: 5
   zombieChange: {fileID: 3789539213416054859}
-  zombieMarker: {fileID: 705965365021620576}
+  zombieMarker: {fileID: 4146244649971198509}
   humanChange:
   - {fileID: 2776823541495358826}
   - {fileID: 8548390379639192702}
@@ -538,7 +539,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
       propertyPath: m_Name
-      value: NoClothes
+      value: NoClothesCorrect
       objectReference: {fileID: 0}
     - target: {fileID: 1560950357006759476, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
       propertyPath: m_LocalScale.x

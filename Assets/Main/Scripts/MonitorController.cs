@@ -9,7 +9,8 @@ public enum CameraID
     registerCam,
     a1Cam,
     a2Cam,
-    batteryCam
+    batteryCam,
+    Death
 }
 
 
@@ -111,6 +112,7 @@ public class MonitorController : MonoBehaviour
         ReturnButton.onPressed += ReturnButtonPressed;
         transitioner.FadeEnded += TransitionedToBlack;
         CountingScanned.CustomerOrderCompleted += OnCustomerOrderCompleted;
+        ActivateZombie.zombieActivated += ActivateDeath;
     }
 
     private void OnDestroy()
@@ -123,6 +125,8 @@ public class MonitorController : MonoBehaviour
 
         DayManager.AnnounceShiftStart -= SwitchToCameras;
         DayManager.AnnounceShiftEnd -= SwitchToShop;
+
+        ActivateZombie.zombieActivated -= ActivateDeath;
     }
 
     private void MonitorButtonPressed(CameraID id)
@@ -143,6 +147,11 @@ public class MonitorController : MonoBehaviour
 
         // Teleport to where ever the current camera is looking at
         TeleportPlayerSequence(teleportTransform[currentCamera]);
+    }
+
+    public void ActivateDeath()
+    {
+        TeleportPlayerSequence(teleportTransform[CameraID.Death]);
     }
 
     private void TransitionedToBlack(float target)
