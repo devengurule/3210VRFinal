@@ -104,7 +104,7 @@ public class MonitorController : MonoBehaviour
         // Set the intial monitor to view the register camera
         cameraMonitor.material = cameraMaterial[CameraID.registerCam];
         currentCamera = CameraID.registerCam;
-        currentPlayerTransform = teleportTransform[CameraID.registerCam];
+        //currentPlayerTransform = teleportTransform[CameraID.registerCam];
 
         // Subscribe to the pressed event for the camera switch buttons
         CameraButton.onPressed += MonitorButtonPressed;
