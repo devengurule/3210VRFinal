@@ -3565,7 +3565,7 @@ MonoBehaviour:
   m_AimTargetObject: {fileID: 0}
   m_PhysicsLayerMask:
     serializedVersion: 2
-    m_Bits: 65
+    m_Bits: 1089
   m_PhysicsTriggerInteraction: 1
   m_CastRadius: 0.05
 --- !u!114 &3815773814231498334
@@ -3587,7 +3587,7 @@ MonoBehaviour:
   m_AimTargetObject: {fileID: 5885450855672091869}
   m_RaycastMask:
     serializedVersion: 2
-    m_Bits: 2147483681
+    m_Bits: 2147484705
   m_RaycastTriggerInteraction: 1
   m_RaycastSnapVolumeInteraction: 1
   m_RaycastUIDocumentTriggerInteraction: 1
@@ -5638,7 +5638,7 @@ MonoBehaviour:
   m_AimTargetObject: {fileID: 0}
   m_PhysicsLayerMask:
     serializedVersion: 2
-    m_Bits: 65
+    m_Bits: 1089
   m_PhysicsTriggerInteraction: 1
   m_CastRadius: 0.05
 --- !u!114 &7804013604440882051
@@ -5660,7 +5660,7 @@ MonoBehaviour:
   m_AimTargetObject: {fileID: 4898672346533777571}
   m_RaycastMask:
     serializedVersion: 2
-    m_Bits: 2147483681
+    m_Bits: 2147484705
   m_RaycastTriggerInteraction: 1
   m_RaycastSnapVolumeInteraction: 1
   m_RaycastUIDocumentTriggerInteraction: 1

@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 3923738220880654260}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.020000005, z: 0}
+  m_LocalPosition: {x: 0, y: 0.030000007, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -58,7 +58,7 @@ Transform:
   m_GameObject: {fileID: 4140275729205450691}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0}
+  m_LocalPosition: {x: 0, y: 0.0192, z: -0}
   m_LocalScale: {x: 0.1, y: 0.07, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -229,7 +229,7 @@ MonoBehaviour:
       m_PokeDirection: 5
       m_InteractionDepthOffset: 0
       m_EnablePokeAngleThreshold: 1
-      m_PokeAngleThreshold: 80
+      m_PokeAngleThreshold: 89.9
     m_Variable: {fileID: 0}
 --- !u!114 &8190020260168482335
 MonoBehaviour:
@@ -244,11 +244,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit.Samples.StarterAssets::UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets.XRPokeFollowAffordance
   m_PokeFollowTransform: {fileID: 4952463901259410371}
-  m_SmoothingSpeed: 16
+  m_SmoothingSpeed: 0
   m_ReturnToInitialPosition: 1
   m_ApplyIfChildIsTarget: 1
   m_ClampToMaxDistance: 1
-  m_MaxDistance: 0.01
+  m_MaxDistance: 0.015
   m_PokeFilter: {fileID: 467740989318456019}
 --- !u!1 &6769346851246202255
 GameObject:
@@ -277,8 +277,8 @@ Transform:
   m_GameObject: {fileID: 6769346851246202255}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.03, z: 0}
-  m_LocalScale: {x: 0.15, y: 0.05, z: 0.15}
+  m_LocalPosition: {x: 0, y: -0.0145, z: 0}
+  m_LocalScale: {x: 0.15, y: 0.024, z: 0.15}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2176824861446382309}

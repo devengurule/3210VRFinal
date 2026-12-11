@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8740048214706389639}
   - component: {fileID: 1907293439900049532}
   - component: {fileID: 1248634786652482222}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Gun
   m_Icon: {fileID: 0}
@@ -121,7 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5191173312602973975}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Firing Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -152,7 +152,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5303358534705618228}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Attach Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -186,7 +186,7 @@ GameObject:
   - component: {fileID: 7688046540659367180}
   - component: {fileID: 4175801344607312412}
   - component: {fileID: 3771395889096204143}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -409,7 +409,7 @@ GameObject:
   - component: {fileID: 4543456239801515573}
   - component: {fileID: 577439077077756869}
   - component: {fileID: 3401180513491779437}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cube (1)
   m_TagString: Gun
   m_Icon: {fileID: 0}
@@ -520,7 +520,7 @@ GameObject:
   - component: {fileID: 8449629442047093564}
   - component: {fileID: 3365073757406574736}
   - component: {fileID: 932873176434368095}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: MuzzleFlash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2856,7 +2856,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8403753101389578487}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: GEO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
