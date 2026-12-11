@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 4895272828954302591}
   - component: {fileID: 3634122216417937169}
   - component: {fileID: 8946310245722857631}
-  m_Layer: 6
+  - component: {fileID: -540204393175162241}
+  m_Layer: 10
   m_Name: I_PastaStuff
-  m_TagString: Untagged
+  m_TagString: Stock
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -271,3 +272,15 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &-540204393175162241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715943670744944762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0637d8ad66615a04ebd5a4cef6f6575e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

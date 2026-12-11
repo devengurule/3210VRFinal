@@ -30,7 +30,6 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
     public void SendingScannedValues(int iP, string iN)
     {
         scannedItems += 1;
-        Debug.Log("scanned"+ scannedItems + "Spawned" + spawnedItems);
 
         if (scannedItems >= spawnedItems)
         {
@@ -51,16 +50,12 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
             {
                 m_AllTrackingSpawns[i].AllItemsScanned();
             }
-          
-
-}
-
+        }
     }
 
     public void ItemsSpawned(int iAmount)
     {
         spawnedItems = iAmount;
-        Debug.Log(spawnedItems);
     }
     // keep empty
     public void AllItemsScanned()

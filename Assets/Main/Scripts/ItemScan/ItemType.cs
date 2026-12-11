@@ -44,7 +44,6 @@ public class ItemType : MonoBehaviour, I_ScanObject
     public void SendingSpawnedValues(int iP, string iN, Mesh iM)
     {
         if (itemScanned) return;
-        Debug.Log("stuff scanned");
 
         itemName = iN;
         itemPrice = iP;

@@ -12,6 +12,7 @@ public class RestockingController : MonoBehaviour
     }
 
     [Header("Props")]
+    [SerializeField] private Transform stockFolder;
     [SerializeField] private List<GameObject> stockingProps;
     [SerializeField] private float spawnOffset;
 
@@ -80,13 +81,18 @@ public class RestockingController : MonoBehaviour
 
     private IEnumerator SpawnStockingProps(Transform spawnPosition, int amount)
     {
+        foreach (Transform child in stockFolder)
+        {
+            Destroy(child.gameObject);
+        }
+
         for (int i = 0; i < amount; i++)
         {
             Vector3 randomOffset = new Vector3(Random.Range(-spawnOffset, spawnOffset), 0f, Random.Range(-spawnOffset, spawnOffset));
 
             GameObject randomProp = stockingProps[Random.Range(0, stockingProps.Count - 1)];
 
-            Instantiate(randomProp, spawnPosition.position + randomOffset, Quaternion.identity);
+            Instantiate(randomProp, spawnPosition.position + randomOffset, Quaternion.identity, stockFolder);
 
             yield return null;
         }

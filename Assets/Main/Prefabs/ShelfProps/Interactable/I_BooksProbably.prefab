@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5306110521750404381}
   - component: {fileID: 493223571745202995}
   - component: {fileID: 9075238802851004141}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,9 +104,10 @@ GameObject:
   - component: {fileID: 6163587603873264950}
   - component: {fileID: 7006887866846213327}
   - component: {fileID: 1331253906787050339}
-  m_Layer: 6
+  - component: {fileID: -5062721659458987852}
+  m_Layer: 10
   m_Name: I_BooksProbably
-  m_TagString: Untagged
+  m_TagString: Stock
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -364,6 +365,18 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &-5062721659458987852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4108227591127055994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0637d8ad66615a04ebd5a4cef6f6575e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &8207930359228732754
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,7 +388,7 @@ GameObject:
   - component: {fileID: 4962004968396413305}
   - component: {fileID: 2904335809778779609}
   - component: {fileID: 6528718554086803156}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -465,7 +478,7 @@ GameObject:
   - component: {fileID: 9068455259832940362}
   - component: {fileID: 552291238982052021}
   - component: {fileID: 1800485528079421310}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

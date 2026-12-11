@@ -39,7 +39,7 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
 
     public void OrderCompleted()
     {
-        CustomerOrderCompleted?.Invoke(currentValue);
+        CustomerOrderCompleted?.Invoke(totalValue);
 
         currentValue = 0;
         totalValue = 0;

@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 7103240314466221757}
   - component: {fileID: 7605650665139264588}
   - component: {fileID: 4108086876857500020}
-  m_Layer: 6
+  - component: {fileID: 3888010166078904635}
+  m_Layer: 10
   m_Name: I_Wata
-  m_TagString: Untagged
+  m_TagString: Stock
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -271,3 +272,15 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &3888010166078904635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8409876925378972421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0637d8ad66615a04ebd5a4cef6f6575e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
