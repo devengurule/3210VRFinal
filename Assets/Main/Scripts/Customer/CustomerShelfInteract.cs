@@ -40,7 +40,6 @@ public class CustomerShelfInteract : MonoBehaviour, I_Customer
 
     public void CustomerAtShelf(E_ShelfTypes st)
     {
-        Debug.Log(st);
         shelfVisited?.Invoke(st);
     }
 

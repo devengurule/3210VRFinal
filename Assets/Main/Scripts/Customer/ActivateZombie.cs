@@ -123,7 +123,7 @@ public class ActivateZombie : MonoBehaviour, I_Items
         {
             zombieTime += Time.deltaTime;
 
-            Debug.Log("Zombie Time: " + zombieDuration + " Time: " + zombieTime);
+            //Debug.Log("Zombie Time: " + zombieDuration + " Time: " + zombieTime);
 
             yield return null;
         }

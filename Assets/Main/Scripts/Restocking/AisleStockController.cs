@@ -40,8 +40,6 @@ public class AisleStockController : MonoBehaviour
     {
         if (type != shelfType) return;
 
-        Debug.Log("Removing Stock");
-
         switch (currentStockState)
         {
             case StockState.s0:

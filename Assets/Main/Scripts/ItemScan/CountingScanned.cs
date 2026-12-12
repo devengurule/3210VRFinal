@@ -24,8 +24,8 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
         currentName = "Completed!";
 
         ItemNameText.text = currentName;
-        ItemPriceText.text = currentValue.ToString();
-        TotalOrderCostText.text = totalValue.ToString();
+        ItemPriceText.text = currentValue.ToString() + " Zb";
+        TotalOrderCostText.text = totalValue.ToString() + " Zb";
     }
 
     public void ObjectScanned()
@@ -41,8 +41,8 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
         currentName = iN;
 
         ItemNameText.text = currentName;
-        ItemPriceText.text = currentValue.ToString();
-        TotalOrderCostText.text = totalValue.ToString();
+        ItemPriceText.text = currentValue.ToString() + " Zb";
+        TotalOrderCostText.text = totalValue.ToString() + " Zb";
     }
 
     public void SendingSpawnedValues(int iP, string iN)
@@ -55,10 +55,11 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
         CustomerOrderCompleted?.Invoke(totalValue);
 
         currentValue = 0;
+        totalValue = 0;
         currentName = "Completed!";
 
         ItemNameText.text = currentName;
-        ItemPriceText.text = currentValue.ToString();
+        ItemPriceText.text = currentValue.ToString() + " Zb";
 
         // This finds all objects that use the scan interface.
         MonoBehaviour[] allScripts = FindObjectsByType<ItemType>();
@@ -80,8 +81,8 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
         currentName = iAmount > 1 ? "Scan Items" : "Scan Item";
 
         ItemNameText.text = currentName;
-        ItemPriceText.text = currentValue.ToString();
-        TotalOrderCostText.text = totalValue.ToString();
+        ItemPriceText.text = currentValue.ToString() + " Zb";
+        TotalOrderCostText.text = totalValue.ToString() + " Zb";
     }
 
     public void AllItemsScanned()
@@ -91,6 +92,6 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
 
     public void CustomerExited()
     {
-        OrderCompleted();
+        //OrderCompleted();
     }
 }
