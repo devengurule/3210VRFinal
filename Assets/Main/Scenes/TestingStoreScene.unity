@@ -10584,7 +10584,7 @@ Transform:
   m_GameObject: {fileID: 461316891}
   serializedVersion: 2
   m_LocalRotation: {x: 0.50450045, y: -0.4954587, z: 0.4954587, w: 0.50450045}
-  m_LocalPosition: {x: 1.76, y: 2.699, z: -2.43}
+  m_LocalPosition: {x: 1.76, y: 2.704, z: -2.43}
   m_LocalScale: {x: 0.32875726, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10630,8 +10630,8 @@ Light:
   serializedVersion: 13
   m_Type: 3
   m_Color: {r: 1, g: 0.986622, b: 0.9037736, a: 1}
-  m_Intensity: 0.5
-  m_Range: 3
+  m_Intensity: 0.7
+  m_Range: 2.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -10671,8 +10671,8 @@ Light:
   m_RenderingLayerMask: 1
   m_Lightmapping: 2
   m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 0.22640145, y: 6.8767586}
-  m_BounceIntensity: 0.3
+  m_AreaSize: {x: 0.16, y: 6.8767586}
+  m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 3.2e-43, y: 3.2e-43, z: 0, w: -2.3020293e+30}
@@ -19250,7 +19250,7 @@ Transform:
   m_GameObject: {fileID: 636083301}
   serializedVersion: 2
   m_LocalRotation: {x: 0.49695623, y: -0.5030254, z: 0.5030254, w: 0.49695623}
-  m_LocalPosition: {x: 1.82, y: 2.699, z: 0.33}
+  m_LocalPosition: {x: 1.82, y: 2.704, z: 0.33}
   m_LocalScale: {x: 0.32875726, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19296,8 +19296,8 @@ Light:
   serializedVersion: 13
   m_Type: 3
   m_Color: {r: 1, g: 0.986622, b: 0.9037736, a: 1}
-  m_Intensity: 0.5
-  m_Range: 3
+  m_Intensity: 0.7
+  m_Range: 2.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -19337,8 +19337,8 @@ Light:
   m_RenderingLayerMask: 1
   m_Lightmapping: 2
   m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 0.22640145, y: 6.903239}
-  m_BounceIntensity: 0.3
+  m_AreaSize: {x: 0.16, y: 6.903239}
+  m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 3.2e-43, y: 3.2e-43, z: 0, w: -2.3020293e+30}
@@ -21889,7 +21889,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.027000003
+      value: -0.0017999932
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -21897,7 +21897,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.13999993
+      value: -0.12800008
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -22360,7 +22360,7 @@ Transform:
   m_GameObject: {fileID: 783088321}
   serializedVersion: 2
   m_LocalRotation: {x: 0.49863538, y: -0.5013609, z: 0.5013609, w: 0.49863538}
-  m_LocalPosition: {x: 0.68, y: 2.699, z: -3.88}
+  m_LocalPosition: {x: 0.68, y: 2.704, z: -3.88}
   m_LocalScale: {x: 0.32875726, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22406,8 +22406,8 @@ Light:
   serializedVersion: 13
   m_Type: 3
   m_Color: {r: 1, g: 0.986622, b: 0.9037736, a: 1}
-  m_Intensity: 0.5
-  m_Range: 3
+  m_Intensity: 0.7
+  m_Range: 2.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -22447,8 +22447,8 @@ Light:
   m_RenderingLayerMask: 1
   m_Lightmapping: 2
   m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 0.22640145, y: 9.38}
-  m_BounceIntensity: 0.3
+  m_AreaSize: {x: 0.16, y: 9.38}
+  m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 3.2e-43, y: 3.2e-43, z: 0, w: -2.3020293e+30}
@@ -26612,7 +26612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.027000003
+      value: -0.0018
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -26620,7 +26620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.13999993
+      value: -0.128
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27890,8 +27890,8 @@ Light:
   serializedVersion: 13
   m_Type: 3
   m_Color: {r: 1, g: 0.986622, b: 0.9037736, a: 1}
-  m_Intensity: 0.5
-  m_Range: 3
+  m_Intensity: 0.7
+  m_Range: 2.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -27931,8 +27931,8 @@ Light:
   m_RenderingLayerMask: 1
   m_Lightmapping: 2
   m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 0.22640145, y: 9.38}
-  m_BounceIntensity: 0.3
+  m_AreaSize: {x: 0.16, y: 9.38}
+  m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 3.2e-43, y: 3.2e-43, z: -0.00000011920929, w: -2.3017972e+30}
@@ -27952,13 +27952,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1009896167}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.49998748, y: -0.5000125, z: 0.5000125, w: 0.49998748}
-  m_LocalPosition: {x: 0.81, y: 2.699, z: 3.15}
+  m_LocalRotation: {x: 0.49756446, y: -0.50242376, z: 0.50242376, w: 0.49756446}
+  m_LocalPosition: {x: 0.811, y: 2.704, z: 3.136}
   m_LocalScale: {x: 0.32875726, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1750091618}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 90.003}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 90.557}
 --- !u!1 &1011600608
 GameObject:
   m_ObjectHideFlags: 0
@@ -28757,8 +28757,8 @@ Light:
   serializedVersion: 13
   m_Type: 3
   m_Color: {r: 1, g: 0.986622, b: 0.9037736, a: 1}
-  m_Intensity: 0.5
-  m_Range: 3
+  m_Intensity: 0.7
+  m_Range: 2.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -28798,8 +28798,8 @@ Light:
   m_RenderingLayerMask: 1
   m_Lightmapping: 2
   m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 0.22640145, y: 9.38}
-  m_BounceIntensity: 0.3
+  m_AreaSize: {x: 0.16, y: 9.38}
+  m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 3.2e-43, y: 3.2e-43, z: 0, w: -2.3020293e+30}
@@ -28820,7 +28820,7 @@ Transform:
   m_GameObject: {fileID: 1023398940}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5017562, y: -0.4982377, z: 0.4982377, w: 0.5017562}
-  m_LocalPosition: {x: 0.63, y: 2.699, z: 1.79}
+  m_LocalPosition: {x: 0.63, y: 2.704, z: 1.79}
   m_LocalScale: {x: 0.32875726, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -37383,7 +37383,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.034
+      value: -0.0035
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -37391,7 +37391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.36999995
+      value: -0.3764
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -40771,7 +40771,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.034
+      value: -0.003500007
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -40779,7 +40779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.36999995
+      value: -0.37640005
       objectReference: {fileID: 0}
     - target: {fileID: 380741930516553734, guid: 0654f331dbf7bfc499ef6f5e0063680b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -40994,7 +40994,7 @@ Transform:
   m_GameObject: {fileID: 1505385285}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 2.115, y: 2.699, z: -1.0525}
+  m_LocalPosition: {x: 2.115, y: 2.704, z: -1.0525}
   m_LocalScale: {x: 0.32875726, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -41040,8 +41040,8 @@ Light:
   serializedVersion: 13
   m_Type: 3
   m_Color: {r: 1, g: 0.986622, b: 0.9037736, a: 1}
-  m_Intensity: 0.5
-  m_Range: 3
+  m_Intensity: 0.7
+  m_Range: 2.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -41081,8 +41081,8 @@ Light:
   m_RenderingLayerMask: 1
   m_Lightmapping: 2
   m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 0.22640145, y: 6.8024397}
-  m_BounceIntensity: 0.3
+  m_AreaSize: {x: 0.16, y: 6.8024397}
+  m_BounceIntensity: 0
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 3.2e-43, y: 3.2e-43, z: 0, w: -2.3020293e+30}
