@@ -5,6 +5,7 @@ public class GameController : MonoBehaviour
     public static GameController instance { get; private set; }
 
     public TransitionController transitionController { get; private set; }
+    public SFXController SFXController { get; private set; }
 
     private void Awake()
     {
@@ -21,5 +22,7 @@ public class GameController : MonoBehaviour
         instance = this;
 
         transitionController = GetComponent<TransitionController>();
+
+        SFXController = GetComponent<SFXController>();
     }
 }
