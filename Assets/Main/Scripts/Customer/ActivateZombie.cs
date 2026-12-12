@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -15,13 +16,21 @@ public class ActivateZombie : MonoBehaviour, I_Items
     [SerializeField] private MonoBehaviour zombieMarker;
     [SerializeField] private GameObject[] humanChange;
 
-    private bool customerisZombie;
+    private bool customerisZombie = false;
+    private bool zombietransformed = false;
+    private bool zombietimerstartedonce = false;
+    private bool fenceOpened = false;
     private void OnEnable()
     {
         LowerFencePart.IsFenceClosed += FenceClosed;
     }
 
     private void OnDisable()
+    {
+        LowerFencePart.IsFenceClosed -= FenceClosed;
+    }
+
+    private void OnDestroy()
     {
         LowerFencePart.IsFenceClosed -= FenceClosed;
     }
@@ -46,13 +55,14 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
     IEnumerator ZombieTransformTimer()
     {
+        zombietimerstartedonce = true;
         float zduration = zombieDuration;
         float time = 0;
 
         while (time < zduration)
         {
             time += Time.deltaTime;
-            Debug.Log("duration"+ zduration + "timeleft" + time);
+            //Debug.Log("duration"+ zduration + "timeleft" + time);
             yield return null;
         }
 
@@ -65,19 +75,20 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
 
         zombiekilltimerRoutine = StartCoroutine(ZombieKillTimer());
-        Debug.Log("activated zombie mode");
+       // Debug.Log("activated zombie mode");
     }
 
 
     IEnumerator ZombieKillTimer()
     {
+        zombietransformed = true;
         float zduration = zombieDeathTimer;
         float time = 0;
 
         while (time < zduration)
         {
             time += Time.deltaTime;
-            Debug.Log("duration" + zduration + "timeleft" + time);
+            //Debug.Log("duration" + zduration + "timeleft" + time);
             yield return null;
         }
 
@@ -86,7 +97,9 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
     public void ItemsSpawned(int iAmount)
     {
+        Debug.Log("customer zombie:" + customerisZombie);
         if (!customerisZombie) return;
+       
         zombietimerRoutine = StartCoroutine(ZombieTransformTimer());
     }
 
@@ -94,7 +107,27 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
     private void FenceClosed(bool closed)
     {
+        if (!customerisZombie) return;
 
+        if ((closed) && (!fenceOpened))
+        {
+            fenceOpened = true; 
+            Debug.Log("stop couritine");
+            StopCoroutine(zombietimerRoutine);
+            StopCoroutine(zombiekilltimerRoutine);
+        }
+            if (zombietransformed && fenceOpened)
+            {
+                fenceOpened = false; 
+                zombiekilltimerRoutine = StartCoroutine(ZombieKillTimer());
+                return;
+            }
+            else
+            {
+                if (!zombietimerstartedonce && fenceOpened) return;
+                fenceOpened = false;
+                zombietimerRoutine = StartCoroutine(ZombieTransformTimer());
+            }
     }
 
 

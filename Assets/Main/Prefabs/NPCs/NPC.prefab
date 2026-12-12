@@ -272,7 +272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActivateZombie
   zombieDuration: 60
-  zombieChance: 40
+  zombieChance: 100
   zombieDeathTimer: 5
   zombieChange: {fileID: 3789539213416054859}
   zombieMarker: {fileID: 4146244649971198509}

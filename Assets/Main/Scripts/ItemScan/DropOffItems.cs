@@ -13,14 +13,7 @@ public class DropOffItems : MonoBehaviour, I_Customer
     private List<I_Items> m_AllTrackingSpawns = new List<I_Items>();
     void Start()
     {
-        // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
-
-        for (int i = 0; i < allScripts.Length; i++)
-        {
-            if (allScripts[i] is I_Items && allScripts[i] != this)
-                m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
-        }
+     
     }
 
     public void SpawnItem()
@@ -46,6 +39,16 @@ public class DropOffItems : MonoBehaviour, I_Customer
 
             I_ScanObject m_AllScanables = spawnedItem.GetComponentInChildren<I_ScanObject>();
             m_AllScanables.SendingSpawnedValues(currentScanItem.itemPrice, currentScanItem.itemName, currentScanItem.itemMesh);
+        }
+
+
+        // This finds all objects that use the scan interface.
+        MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+        for (int i = 0; i < allScripts.Length; i++)
+        {
+            if (allScripts[i] is I_Items && allScripts[i] != this)
+                m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
         }
 
         for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
