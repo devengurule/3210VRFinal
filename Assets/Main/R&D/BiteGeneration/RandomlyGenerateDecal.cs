@@ -47,20 +47,24 @@ public class RandomlyGenerateDecal : MonoBehaviour
         int rand = Random.Range(0, vertices.Length);
         Vector3 chosenVertex = vertices[rand];
         Vector3 chosenNormal = normals[rand];
+
         chosenVertex = gameObject.transform.TransformPoint(chosenVertex);
-        //Debug.Log(chosenVertex.ToString());
 
         Transform t = gameObject.transform;
-        if (skelPrefab != null) t = FindNearestBoneTransform(chosenVertex);
+        if (skelPrefab != null)
+            t = FindNearestBoneTransform(chosenVertex);
 
         GameObject decal = Instantiate(decalPrefab, t);
-        decal.transform.position = chosenVertex + chosenNormal.normalized * 0.03f;
-        decal.transform.LookAt(chosenVertex);
 
-        //For testing purposes - marks the specific vertex that was generated
+        // Snap the decal directly to the bone
+        decal.transform.localPosition = Vector3.zero;
+        decal.transform.localRotation = Quaternion.identity;
+
+        // For testing purposes
         if (markPointPrefab == null) return;
+
         GameObject test = Instantiate(markPointPrefab, t);
-        test.transform.position = chosenVertex;
+        test.transform.localPosition = Vector3.zero;
     }
 
     private Transform FindNearestBoneTransform(Vector3 vertex)
