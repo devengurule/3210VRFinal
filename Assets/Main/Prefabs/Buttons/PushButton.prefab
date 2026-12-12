@@ -408,7 +408,7 @@ MonoBehaviour:
       m_PokeDirection: 5
       m_InteractionDepthOffset: 0
       m_EnablePokeAngleThreshold: 1
-      m_PokeAngleThreshold: 45
+      m_PokeAngleThreshold: 89.9
     m_Variable: {fileID: 0}
 --- !u!114 &138665349177578732
 MonoBehaviour:
