@@ -12,6 +12,7 @@ TagManager:
   - Gun
   - Stock
   - StockCollider
+  - Room
   layers:
   - Default
   - TransparentFX

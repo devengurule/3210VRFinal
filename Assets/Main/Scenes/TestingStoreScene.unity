@@ -4049,6 +4049,13 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2e5779037f2566e46979c1255055bff1, type: 3}
     - {fileID: 8300000, guid: 430645c163e41624385288b4d2ee0ab0, type: 3}
     - {fileID: 8300000, guid: a18b1891b54b79b419e54c7b3470cae3, type: 3}
+  - key: 2
+    value:
+    - {fileID: 8300000, guid: a1b1f8b2731b403478cd3ab8599609ea, type: 3}
+    - {fileID: 8300000, guid: 7186cdcae53cdc44ea08f0a728e50280, type: 3}
+    - {fileID: 8300000, guid: d775375f1344ffe40a3d9cfd44a54b9d, type: 3}
+    - {fileID: 8300000, guid: 05465e7f8a6e9634bb874cfe41499a2e, type: 3}
+    - {fileID: 8300000, guid: 01e3a9b283e54154dbe625b1a4d5af76, type: 3}
 --- !u!1 &150541569
 GameObject:
   m_ObjectHideFlags: 0

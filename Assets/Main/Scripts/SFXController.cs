@@ -4,7 +4,8 @@ using UnityEngine;
 public enum SFX
 {
     gun,
-    bulletImpact
+    bulletImpact,
+    footstep
 }
 
 public class SFXController : MonoBehaviour
