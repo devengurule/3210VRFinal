@@ -19,7 +19,7 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
     }
 
     // keep empty
-    public void SendingSpawnedValues(int iP, string iN, Mesh iM)
+    public void SendingSpawnedValues(int iP, string iN)
     {
         
     }

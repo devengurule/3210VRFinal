@@ -6,10 +6,9 @@ public class DropOffItems : MonoBehaviour, I_Customer
 {
 
     [SerializeField] private Transform spawnLocation;
-    [SerializeField] private GameObject spawnItem;
+    [SerializeField] private Transform parentTransform;
     [SerializeField] private ScannableItem[] scannableItems;
-    [SerializeField] private int howManyItems;
-    Vector3 itemScale = new Vector3(0.1f,0.1f,0.1f);
+    [SerializeField] private Vector2Int itemsSpawnRange;
     private List<I_Items> m_AllTrackingSpawns = new List<I_Items>();
     void Start()
     {
@@ -18,27 +17,24 @@ public class DropOffItems : MonoBehaviour, I_Customer
 
     public void SpawnItem()
     {
-        StartCoroutine(SpawnItemsCoroutine());
+        StartCoroutine(SpawnItemsCoroutine(Random.Range(itemsSpawnRange.x, itemsSpawnRange.y + 1)));
     }
 
-    public IEnumerator SpawnItemsCoroutine()
+    public IEnumerator SpawnItemsCoroutine(int itemsToSpawn)
     {
-        for (int i = 0; i < howManyItems; i++)
+        for (int i = 0; i < itemsToSpawn; i++)
         {
             yield return new WaitForSeconds(0.5f);
             ScannableItem currentScanItem = scannableItems[Random.Range(0, scannableItems.Length)];
             GameObject spawnedItem = Instantiate(
-                spawnItem,
+                currentScanItem.itemPrefab,
                 spawnLocation.position,
-                Quaternion.identity
+                Quaternion.identity,
+                parentTransform
             );
 
-
-            
-            spawnedItem.gameObject.transform.localScale = itemScale;
-
-            I_ScanObject m_AllScanables = spawnedItem.GetComponentInChildren<I_ScanObject>();
-            m_AllScanables.SendingSpawnedValues(currentScanItem.itemPrice, currentScanItem.itemName, currentScanItem.itemMesh);
+            I_ScanObject m_AllScanables = spawnedItem.GetComponent<I_ScanObject>();
+            m_AllScanables.SendingSpawnedValues(currentScanItem.itemPrice, currentScanItem.itemName);
         }
 
 
@@ -53,7 +49,7 @@ public class DropOffItems : MonoBehaviour, I_Customer
 
         for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
         {
-            m_AllTrackingSpawns[i].ItemsSpawned(howManyItems);
+            m_AllTrackingSpawns[i].ItemsSpawned(itemsToSpawn);
         }
     }
 

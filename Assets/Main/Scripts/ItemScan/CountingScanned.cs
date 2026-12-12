@@ -9,12 +9,23 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
     private int currentValue = 0;
     private int totalValue = 0;
     private string currentName;
-    private TMP_Text textObject;
+
+    [Header("Check Out Order")]
+    [SerializeField] private GameObject CheckOutUI;
+    [SerializeField] private TMP_Text ItemNameText;
+    [SerializeField] private TMP_Text ItemPriceText;
+    [SerializeField] private TMP_Text TotalOrderCostText;
+
 
     void Start()
     {
-        // This gets the text component.
-        textObject = GetComponent<TMP_Text>();
+        currentValue = 0;
+        totalValue = 0;
+        currentName = "Completed!";
+
+        ItemNameText.text = currentName;
+        ItemPriceText.text = currentValue.ToString();
+        TotalOrderCostText.text = totalValue.ToString();
     }
 
     public void ObjectScanned()
@@ -29,10 +40,12 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
         totalValue += iP;
         currentName = iN;
 
-        textObject.text = currentName + ": " + currentValue + " total: " + totalValue;
+        ItemNameText.text = currentName;
+        ItemPriceText.text = currentValue.ToString();
+        TotalOrderCostText.text = totalValue.ToString();
     }
 
-    public void SendingSpawnedValues(int iP, string iN, Mesh iM)
+    public void SendingSpawnedValues(int iP, string iN)
     {
 
     }
@@ -42,9 +55,10 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
         CustomerOrderCompleted?.Invoke(totalValue);
 
         currentValue = 0;
-        totalValue = 0;
-        currentName = "";
-        textObject.text = "Order Finished";
+        currentName = "Completed!";
+
+        ItemNameText.text = currentName;
+        ItemPriceText.text = currentValue.ToString();
 
         // This finds all objects that use the scan interface.
         MonoBehaviour[] allScripts = FindObjectsByType<ItemType>();
@@ -61,7 +75,13 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
     // keep empty
     public void ItemsSpawned(int iAmount)
     {
-        textObject.text = "";
+        currentValue = 0;
+        totalValue = 0;
+        currentName = iAmount > 1 ? "Scan Items" : "Scan Item";
+
+        ItemNameText.text = currentName;
+        ItemPriceText.text = currentValue.ToString();
+        TotalOrderCostText.text = totalValue.ToString();
     }
 
     public void AllItemsScanned()
@@ -69,10 +89,8 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
         OrderCompleted();
     }
 
-
     public void CustomerExited()
     {
         OrderCompleted();
     }
-
 }

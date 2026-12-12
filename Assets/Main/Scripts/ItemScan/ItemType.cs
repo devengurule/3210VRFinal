@@ -9,9 +9,6 @@ public class ItemType : MonoBehaviour, I_ScanObject
 
     private List<I_ScanObject> m_AllScannables = new List<I_ScanObject>();
 
-    [SerializeField] private MeshCollider objectCollider;
-    [SerializeField] private MeshFilter objectFilter;
-
     void Start()
     {
         // This finds all objects that use the scan interface.
@@ -41,15 +38,11 @@ public class ItemType : MonoBehaviour, I_ScanObject
     }
 
     // This updates the item's info and mesh when spawned.
-    public void SendingSpawnedValues(int iP, string iN, Mesh iM)
+    public void SendingSpawnedValues(int iP, string iN)
     {
         if (itemScanned) return;
 
         itemName = iN;
         itemPrice = iP;
-
-        objectCollider.sharedMesh = iM;
-        objectFilter.mesh = iM;
-        
     }
 }

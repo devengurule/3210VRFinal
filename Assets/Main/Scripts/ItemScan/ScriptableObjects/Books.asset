@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6b8469c0eb4126f489264bf4dc388365, type: 3}
-  m_Name: Soda
+  m_Name: Books
   m_EditorClassIdentifier: Assembly-CSharp::ScannableItem
-  itemName: Soda
-  itemPrice: 50
-  itemMesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+  itemName: Books
+  itemPrice: 150
+  itemPrefab: {fileID: 4108227591127055994, guid: a8b2321cd2b5e97409da2419780332e7, type: 3}
