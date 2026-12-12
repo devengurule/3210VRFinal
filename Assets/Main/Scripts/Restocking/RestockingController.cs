@@ -41,6 +41,12 @@ public class RestockingController : MonoBehaviour
         MonitorController.OnCameraChanged += ToggleBaskets;
     }
 
+    private void OnDisable()
+    {
+        transitioner.FadeEnded -= StartStockingSequence;
+        MonitorController.OnCameraChanged -= ToggleBaskets;
+    }
+
     private void StartStockingSequence(float alphaTarget)
     {
         if (alphaTarget != 1) return;

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,18 +12,55 @@ public class AisleStockController : MonoBehaviour
         s3,
         s4
     }
+    public static event Action OnEmptyShelf;
 
+    [SerializeField] private E_ShelfTypes shelfType;
     [SerializeField] private GameObject collider;
     [SerializeField] private StockState currentStockState;
     [SerializeField] private List<GameObject> stockGroups;
 
-    private void Awake()
+    private void OnEnable()
     {
         Stock.OnStockReleased += AddStock;
+        CustomerShelfInteract.shelfVisited += RemoveStock;
+    }
+
+    private void OnDisable()
+    {
+        Stock.OnStockReleased -= AddStock;
+        CustomerShelfInteract.shelfVisited -= RemoveStock;
     }
 
     private void Start()
     {
+        ResolveStockState();
+    }
+
+    private void RemoveStock(E_ShelfTypes type)
+    {
+        if (type != shelfType) return;
+
+        Debug.Log("Removing Stock");
+
+        switch (currentStockState)
+        {
+            case StockState.s0:
+                OnEmptyShelf?.Invoke();
+                break;
+            case StockState.s1:
+                currentStockState = StockState.s0;
+                break;
+            case StockState.s2:
+                currentStockState = StockState.s1;
+                break;
+            case StockState.s3:
+                currentStockState = StockState.s2;
+                break;
+            case StockState.s4:
+                currentStockState = StockState.s3;
+                break;
+        }
+
         ResolveStockState();
     }
 

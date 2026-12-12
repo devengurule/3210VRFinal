@@ -1,20 +1,22 @@
+using System;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
 
+[Serializable]
 [NodeDescription(
     name: "Drop Off",
     story: "Drops off Items customer",
     category: "Action",
     id: "DropOffAction"
 )]
-public class DropOffAction : Action
+public class DropOffAction : Unity.Behavior.Action
 {
     private List<I_Customer> m_AllCustomerTracking = new List<I_Customer>();
     protected override Status OnStart()
     {
         // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = Object.FindObjectsByType<MonoBehaviour>();
+        MonoBehaviour[] allScripts = UnityEngine.Object.FindObjectsByType<MonoBehaviour>();
 
         for (int i = 0; i < allScripts.Length; i++)
         {

@@ -5,12 +5,17 @@ using UnityEngine;
 
 public class CustomerShelfInteract : MonoBehaviour, I_Customer
 {
-    public event Action<E_ShelfTypes> shelfVisited;
+    public static event Action<E_ShelfTypes> shelfVisited;
     private List<I_Items> m_AllTrackingSpawns = new List<I_Items>();
 
     private void Start()
     {
+        AisleStockController.OnEmptyShelf += ShelfEmpty;
+    }
 
+    private void OnDisable()
+    {
+        AisleStockController.OnEmptyShelf -= ShelfEmpty;
     }
 
     // still need to subscribe an event to this from the shelf controller when that is setup.
