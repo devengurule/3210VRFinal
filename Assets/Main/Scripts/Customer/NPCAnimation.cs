@@ -14,4 +14,9 @@ public class NPCAnimation : MonoBehaviour, I_Animation
     {
         ChangeAnimation(anim);
     }
+
+    public void PlayFootstep()
+    {
+        // Do nothing
+    }
 }

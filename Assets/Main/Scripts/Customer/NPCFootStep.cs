@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NPCFootStep : MonoBehaviour
+public class NPCFootstep : MonoBehaviour
 {
     private AudioSource audioSource;
 
@@ -9,10 +9,9 @@ public class NPCFootStep : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public void PlayFootstep()
     {
-        if (collision.gameObject.tag != "Room") return;
-
+        Debug.Log("Step");
         audioSource.PlayOneShot(GameController.instance.SFXController.GetAudioClip(SFX.footstep));
     }
 }
