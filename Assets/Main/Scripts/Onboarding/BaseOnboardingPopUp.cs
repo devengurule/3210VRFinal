@@ -13,4 +13,9 @@ public class BaseOnboardingPopUp : MonoBehaviour
     {
         if (visuals.activeInHierarchy) Destroy(gameObject);
     }
+
+    public void ForceDestroy()
+    {
+        DestroyPopUp();
+    }
 }
