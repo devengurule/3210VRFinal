@@ -45781,7 +45781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4882986547110479338, guid: e4d0c87f89266eb4f985e3f8efa34b8c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5010517216356343615, guid: e4d0c87f89266eb4f985e3f8efa34b8c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -46487,14 +46487,6 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 2594748969450042625, guid: 57529fc7d4587b548af2e10f00e13037, type: 3}
-      propertyPath: m_UseGravity
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2594748969450042625, guid: 57529fc7d4587b548af2e10f00e13037, type: 3}
-      propertyPath: m_LeftHandMoveInput.m_InputActionReference
-      value: 
-      objectReference: {fileID: 6972639530819350904, guid: c348712bda248c246b8c49b3db54643f, type: 3}
     - target: {fileID: 2601780557768124657, guid: 57529fc7d4587b548af2e10f00e13037, type: 3}
       propertyPath: m_Layer
       value: 6
