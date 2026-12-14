@@ -126,7 +126,8 @@ public class TimerScript : MonoBehaviour
 
     private string FormatInUniverse(int timeToFormat)
     {
-        int leftSide = Mathf.FloorToInt(timeToFormat / 60);
+        int leftSide = Mathf.FloorToInt(timeToFormat / 60) % 12;
+        if (leftSide == 0) leftSide = 12;
         int rightSide = Mathf.FloorToInt(timeToFormat % 60);
 
         return (leftSide.ToString("D2") + ":" + rightSide.ToString("D2"));
