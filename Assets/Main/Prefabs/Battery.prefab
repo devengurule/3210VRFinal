@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4216127063570995891}
   - component: {fileID: 3541610912317504313}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: GrabCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67,7 +67,7 @@ GameObject:
   - component: {fileID: 1772215960035817954}
   - component: {fileID: 4580257739207051377}
   - component: {fileID: 4154447667738642291}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Battery
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,7 +284,7 @@ GameObject:
   - component: {fileID: 8759438661595865165}
   - component: {fileID: 8060763322440700921}
   - component: {fileID: 3684892041852665640}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cylinder (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -331,7 +331,7 @@ MeshRenderer:
   m_RenderingLayerMask: 2
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: 85c9ceabb920f3b40accb47dbfb0b5ab, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -374,7 +374,7 @@ GameObject:
   - component: {fileID: 7133224373975915854}
   - component: {fileID: 8421297178277365260}
   - component: {fileID: 8914918140833255556}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cylinder (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -421,7 +421,7 @@ MeshRenderer:
   m_RenderingLayerMask: 2
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: 77bdd364144e8f040893304a9ccbbda9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
