@@ -271,8 +271,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7506fa38c6050745a51a2ac5a83e315, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActivateZombie
-  zombieDuration: 45
-  zombieChance: 45
+  zombieDuration: 35
+  zombieChance: 60
   zombieDeathTimer: 5
   zombieChange: {fileID: 3789539213416054859}
   zombieMarker: {fileID: 4146244649971198509}
@@ -572,15 +572,19 @@ PrefabInstance:
     - target: {fileID: 7428442770421066568, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 4835078630258379571, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
+      objectReference: {fileID: 2100000, guid: ee3813991c72c4540b1e0b0f92b8db97, type: 2}
     - target: {fileID: 7428442770421066568, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 4835078630258379571, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
+      objectReference: {fileID: 2100000, guid: ee3813991c72c4540b1e0b0f92b8db97, type: 2}
     - target: {fileID: 7428442770421066568, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
-      objectReference: {fileID: 4835078630258379571, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
+      objectReference: {fileID: 2100000, guid: ee3813991c72c4540b1e0b0f92b8db97, type: 2}
+    - target: {fileID: 7428442770421066568, guid: 84cd509bb7b77c54daf018cf36ed9918, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ee3813991c72c4540b1e0b0f92b8db97, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -12,7 +12,7 @@ TagManager:
   - Gun
   - Stock
   - StockCollider
-  - Room
+  - Bites
   layers:
   - Default
   - TransparentFX
