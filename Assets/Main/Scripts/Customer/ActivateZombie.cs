@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ActivateZombie : MonoBehaviour, I_Items
@@ -25,6 +26,8 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
     private float zombieTime;
     private float zombieKillTime;
+
+    private List<I_Items> m_AllTrackingSpawns = new List<I_Items>();
 
     private void OnEnable()
     {
@@ -57,6 +60,23 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
     private void FenceClosed(bool closed)
     {
+        if (fenceClosed && !customerisZombie)
+        {
+
+            // This finds all objects that use the scan interface.
+            MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+            for (int i = 0; i < allScripts.Length; i++)
+            {
+                if (allScripts[i] is I_Items && allScripts[i] != this)
+                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+            }
+
+            for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
+            {
+                m_AllTrackingSpawns[i].AllItemsScanned();
+            }
+        }
         if (!customerisZombie) return;
 
         fenceClosed = closed;
@@ -65,6 +85,28 @@ public class ActivateZombie : MonoBehaviour, I_Items
         {
  
             StopZombieTimers();
+
+            zombieChange.SetActive(false);
+
+            for (int i = 0; i < humanChange.Length; i++)
+            {
+                humanChange[i].SetActive(true);
+            }
+
+            // This finds all objects that use the scan interface.
+            MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+            for (int i = 0; i < allScripts.Length; i++)
+            {
+                if (allScripts[i] is I_Items && allScripts[i] != this)
+                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+            }
+
+            for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
+            {
+                m_AllTrackingSpawns[i].AllItemsScanned();
+            }
+
         }
         else
         {
