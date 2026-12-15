@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using Random = UnityEngine.Random;
@@ -10,12 +11,14 @@ public class BatteryPanel : MonoBehaviour
     [SerializeField] private List<GameObject> sockets;
     private Dictionary<GameObject, IXRSelectInteractable> socketsAndBatteries = new Dictionary<GameObject, IXRSelectInteractable>();
     [SerializeField] private int batteriesIn;
+    [SerializeField] private AudioSource audioSource;
 
     public static event Action NoCharge;
     public static event Action Charged;
 
     private void OnEnable()
     {
+        audioSource = GetComponent<AudioSource>();
         LowerFencePart.UseBattery += SpendBattery;
     }
 
@@ -31,6 +34,8 @@ public class BatteryPanel : MonoBehaviour
 
         XRSocketInteractor socket = chosen.GetComponent<XRSocketInteractor>();
         socket.interactionManager.SelectExit(socket, socketsAndBatteries[chosen]);
+
+        audioSource.PlayOneShot(GameController.instance.SFXController.GetAudioClip(SFX.electricExplosion));
 
         Destroy(battery);
     }

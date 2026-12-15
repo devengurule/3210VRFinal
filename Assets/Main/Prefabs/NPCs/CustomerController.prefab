@@ -122,11 +122,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e0a60e8db603c40aa5366a6fad3ef1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropOffItems
-  spawnLocation: {fileID: 5007998341591846071}
+  spawnLocation: {fileID: 5044968259856314668}
+  parentTransform: {fileID: 5694689121503490053}
   scannableItems:
   - {fileID: 11400000, guid: 848739d611544d641a0c867575bc4f60, type: 2}
-  - {fileID: 11400000, guid: e5137ce4f5deb8247adeed36a09d7e10, type: 2}
-  itemsSpawnRange: {x: 0, y: 0}
+  - {fileID: 11400000, guid: 2a7960f2f16cb8d4589550d0850a15ed, type: 2}
+  - {fileID: 11400000, guid: 5936c1e31aa8ebb4585784a0f3a4a809, type: 2}
+  - {fileID: 11400000, guid: 9d152ebcdb569ac458dbe6e2c1605aad, type: 2}
+  - {fileID: 11400000, guid: a66159dc5300c264595d69d97d5d62c8, type: 2}
+  - {fileID: 11400000, guid: a71b1459c2f38444ab8b4e3f20f73f14, type: 2}
+  itemsSpawnRange: {x: 1, y: 4}
 --- !u!1 &7242325979840418636
 GameObject:
   m_ObjectHideFlags: 0

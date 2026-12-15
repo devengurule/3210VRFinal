@@ -6,12 +6,15 @@ public enum SFX
     gun,
     bulletImpact,
     footstep,
+    electricExplosion,
     sBackground,
     sBuzz,
     dAmbience,
     dHorrorAmbience,
     dWater,
-    dCrickets
+    dCrickets,
+    checkOutBeep,
+    checkOut
 }
 
 public class SFXController : MonoBehaviour
