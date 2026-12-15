@@ -11,3 +11,16 @@ Team Contributions:
 
 
 Rafael: My contributions to this project included generating the bitemarks, making the world timer/day counter and related events, the first draft of the shutter, and the scene texturing. In terms of VR stuff my experience included the first draft of the shutter, the grand majority of the gun code, and the battery placement. This had me work with non velocity-based grab interactables, velocity-based grab interactables, and socket interactables plus their integration into code. I also did some world space UI with the title screen, options menu, and the onboarding popups you see in the game.
+
+Tyler lee: My Contributions,
+-Item scanner 
+-Items to scan
+-Register money counting
+-Human scanner 
+-Jumpscare
+-Customer ai
+-Customer animations 
+-Customer zombie transformation
+-Customer Spawning 
+-Customer Death resetting
+-Merging bite generation with the customer character models 
