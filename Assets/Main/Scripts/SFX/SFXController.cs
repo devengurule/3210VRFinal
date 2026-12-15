@@ -9,7 +9,9 @@ public enum SFX
     sBackground,
     sBuzz,
     dAmbience,
-    dHorrorAmbience
+    dHorrorAmbience,
+    dWater,
+    dCrickets
 }
 
 public class SFXController : MonoBehaviour

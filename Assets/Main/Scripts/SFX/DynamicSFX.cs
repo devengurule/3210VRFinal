@@ -16,6 +16,8 @@ public class DynamicSFX : MonoBehaviour
 
         audioSource = GetComponent<AudioSource>();
 
+        transform.position = GetRandomPoint();
+
         PlayAmbience();
     }
 
