@@ -1,15 +1,18 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public enum CameraID
 {
     registerCam,
     a1Cam,
     a2Cam,
-    batteryCam
+    batteryCam,
+    Death
 }
 
 
@@ -60,6 +63,7 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private int bulletPrice = 100;
     [SerializeField] private int batteryPrice = 200;
 
+    public static event Action<CameraID> OnCameraChanged;
     private CurrentItem currentItem = CurrentItem.bullet;
     private int totalBatteryItems = 0;
     private int totalBulletItems = 0;
@@ -111,6 +115,7 @@ public class MonitorController : MonoBehaviour
         ReturnButton.onPressed += ReturnButtonPressed;
         transitioner.FadeEnded += TransitionedToBlack;
         CountingScanned.CustomerOrderCompleted += OnCustomerOrderCompleted;
+        ActivateZombie.zombieActivated += ActivateDeath;
     }
 
     private void OnDestroy()
@@ -123,6 +128,8 @@ public class MonitorController : MonoBehaviour
 
         DayManager.AnnounceShiftStart -= SwitchToCameras;
         DayManager.AnnounceShiftEnd -= SwitchToShop;
+
+        ActivateZombie.zombieActivated -= ActivateDeath;
     }
 
     private void MonitorButtonPressed(CameraID id)
@@ -130,6 +137,8 @@ public class MonitorController : MonoBehaviour
         // Switch the monitors material and store the current camera id
         cameraMonitor.material = cameraMaterial[id];
         currentCamera = id;
+
+        OnCameraChanged?.Invoke(currentCamera);
     }
 
     private void ReturnButtonPressed()
@@ -143,6 +152,11 @@ public class MonitorController : MonoBehaviour
 
         // Teleport to where ever the current camera is looking at
         TeleportPlayerSequence(teleportTransform[currentCamera]);
+    }
+
+    public void ActivateDeath()
+    {
+        TeleportPlayerSequence(teleportTransform[CameraID.Death]);
     }
 
     private void TransitionedToBlack(float target)
@@ -316,5 +330,10 @@ public class MonitorController : MonoBehaviour
         mode = MonitorMode.camera;
         cameraGroup.SetActive(true);
         shopGroup.SetActive(false);
+    }
+
+    public CameraID GetCurrentCamera()
+    {
+        return currentCamera;
     }
 }

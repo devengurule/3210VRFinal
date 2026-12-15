@@ -1,20 +1,22 @@
+using System;
 using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
 
+[Serializable]
 [NodeDescription(
     name: "Customer Exit",
     story: "Customer Exit",
     category: "Action",
     id: "CustomerExitAction"
 )]
-public class CustomerExitAction : Action
+public class CustomerExitAction : Unity.Behavior.Action
 {
     private List<I_Items> m_AllCustomerTracking = new List<I_Items>();
     protected override Status OnStart()
     {
         // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = Object.FindObjectsByType<MonoBehaviour>();
+        MonoBehaviour[] allScripts = UnityEngine.Object.FindObjectsByType<MonoBehaviour>();
 
         for (int i = 0; i < allScripts.Length; i++)
         {

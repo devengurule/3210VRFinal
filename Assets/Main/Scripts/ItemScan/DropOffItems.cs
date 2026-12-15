@@ -6,13 +6,38 @@ public class DropOffItems : MonoBehaviour, I_Customer
 {
 
     [SerializeField] private Transform spawnLocation;
-    [SerializeField] private GameObject spawnItem;
+    [SerializeField] private Transform parentTransform;
     [SerializeField] private ScannableItem[] scannableItems;
-    [SerializeField] private int howManyItems;
-    Vector3 itemScale = new Vector3(0.1f,0.1f,0.1f);
+    [SerializeField] private Vector2Int itemsSpawnRange;
     private List<I_Items> m_AllTrackingSpawns = new List<I_Items>();
     void Start()
     {
+     
+    }
+
+    public void SpawnItem()
+    {
+        StartCoroutine(SpawnItemsCoroutine(Random.Range(itemsSpawnRange.x, itemsSpawnRange.y + 1)));
+    }
+
+    public IEnumerator SpawnItemsCoroutine(int itemsToSpawn)
+    {
+        for (int i = 0; i < itemsToSpawn; i++)
+        {
+            yield return new WaitForSeconds(0.5f);
+            ScannableItem currentScanItem = scannableItems[Random.Range(0, scannableItems.Length)];
+            GameObject spawnedItem = Instantiate(
+                currentScanItem.itemPrefab,
+                spawnLocation.position,
+                Quaternion.identity,
+                parentTransform
+            );
+
+            I_ScanObject m_AllScanables = spawnedItem.GetComponent<I_ScanObject>();
+            m_AllScanables.SendingSpawnedValues(currentScanItem.itemPrice, currentScanItem.itemName);
+        }
+
+
         // This finds all objects that use the scan interface.
         MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
 
@@ -21,36 +46,10 @@ public class DropOffItems : MonoBehaviour, I_Customer
             if (allScripts[i] is I_Items && allScripts[i] != this)
                 m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
         }
-    }
-
-    public void SpawnItem()
-    {
-        StartCoroutine(SpawnItemsCoroutine());
-    }
-
-    public IEnumerator SpawnItemsCoroutine()
-    {
-        for (int i = 0; i < howManyItems; i++)
-        {
-            yield return new WaitForSeconds(0.5f);
-            ScannableItem currentScanItem = scannableItems[Random.Range(0, scannableItems.Length)];
-            GameObject spawnedItem = Instantiate(
-                spawnItem,
-                spawnLocation.position,
-                Quaternion.identity
-            );
-
-
-            
-            spawnedItem.gameObject.transform.localScale = itemScale;
-
-            I_ScanObject m_AllScanables = spawnedItem.GetComponentInChildren<I_ScanObject>();
-            m_AllScanables.SendingSpawnedValues(currentScanItem.itemPrice, currentScanItem.itemName, currentScanItem.itemMesh);
-        }
 
         for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
         {
-            m_AllTrackingSpawns[i].ItemsSpawned(howManyItems);
+            m_AllTrackingSpawns[i].ItemsSpawned(itemsToSpawn);
         }
     }
 
@@ -58,5 +57,12 @@ public class DropOffItems : MonoBehaviour, I_Customer
     public void CustomerDropOff()
     {
         SpawnItem();
+    }
+    
+
+    // keep empty
+    public void CustomerAtShelf(E_ShelfTypes st)
+    {
+
     }
 }

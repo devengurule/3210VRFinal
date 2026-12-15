@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7217216968105867428}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Attachpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40,7 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5900988772367778232}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: ScannerDistance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73,7 +73,7 @@ GameObject:
   - component: {fileID: 1933729063221128624}
   - component: {fileID: 6948220688313374852}
   - component: {fileID: 3382802418582225379}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Scanner_COL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 1294976508109736262}
   - component: {fileID: 2136703714722584387}
   - component: {fileID: 7354973894236662068}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Scanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -289,10 +289,34 @@ MonoBehaviour:
       m_Calls: []
   m_Activated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2136703714722584387}
+        m_TargetAssemblyTypeName: RevealScanner, Assembly-CSharp
+        m_MethodName: ActivateScanner
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2136703714722584387}
+        m_TargetAssemblyTypeName: RevealScanner, Assembly-CSharp
+        m_MethodName: DeactivateScanner
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
@@ -427,9 +451,21 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d82eed1e80c4b8443a06b14ecc0b97f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a9da778f431e10449b4fb0ac8dbd8c24, type: 2}
+    - target: {fileID: -7511558181221131132, guid: d82eed1e80c4b8443a06b14ecc0b97f6, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: ad04a885fed69204aafbe9baa589f893, type: 3}
     - target: {fileID: 919132149155446097, guid: d82eed1e80c4b8443a06b14ecc0b97f6, type: 3}
       propertyPath: m_Name
       value: Visuals
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d82eed1e80c4b8443a06b14ecc0b97f6, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d82eed1e80c4b8443a06b14ecc0b97f6, type: 3}
       propertyPath: m_StaticEditorFlags
