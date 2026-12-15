@@ -11,6 +11,7 @@ public class GunFireScript : MonoBehaviour
     [SerializeField] private ParticleSystem fireEffect;
     [SerializeField] private XRSocketInteractor socket;
     [SerializeField] private TextMeshProUGUI ammoDisplay;
+    [SerializeField] private AudioSource audioSource;
 
     [Header("Values")]
     [SerializeField] private float bulletForce = 10;
@@ -28,6 +29,8 @@ public class GunFireScript : MonoBehaviour
         UpdateDisplay();
 
         if (fireEffect != null) fireEffect.Play();
+
+        audioSource.PlayOneShot(GameController.instance.SFXController.GetAudioClip(SFX.gun));
     }
 
     private void UpdateDisplay()
