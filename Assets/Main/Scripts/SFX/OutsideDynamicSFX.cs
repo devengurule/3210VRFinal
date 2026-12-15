@@ -2,15 +2,29 @@ using UnityEngine;
 
 public class OutsideDynamicSFX : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float armLength;
+
+
+
+    private void PlayAmbientSound()
     {
-        
+
     }
 
-    // Update is called once per frame
-    void Update()
+    private Vector3 GetRandomPoint()
     {
-        
+        float randomAngle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
+
+        float x = armLength * Mathf.Cos(randomAngle);
+        float z = armLength * Mathf.Sin(randomAngle);
+
+        return new Vector3(x, transform.position.y, z);
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawWireSphere(transform.position, armLength);
     }
 }
