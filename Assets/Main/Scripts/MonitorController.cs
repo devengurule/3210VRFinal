@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public enum CameraID
 {
@@ -61,6 +63,7 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private int bulletPrice = 100;
     [SerializeField] private int batteryPrice = 200;
 
+    public static event Action<CameraID> OnCameraChanged;
     private CurrentItem currentItem = CurrentItem.bullet;
     private int totalBatteryItems = 0;
     private int totalBulletItems = 0;
@@ -134,6 +137,8 @@ public class MonitorController : MonoBehaviour
         // Switch the monitors material and store the current camera id
         cameraMonitor.material = cameraMaterial[id];
         currentCamera = id;
+
+        OnCameraChanged?.Invoke(currentCamera);
     }
 
     private void ReturnButtonPressed()
@@ -325,5 +330,10 @@ public class MonitorController : MonoBehaviour
         mode = MonitorMode.camera;
         cameraGroup.SetActive(true);
         shopGroup.SetActive(false);
+    }
+
+    public CameraID GetCurrentCamera()
+    {
+        return currentCamera;
     }
 }

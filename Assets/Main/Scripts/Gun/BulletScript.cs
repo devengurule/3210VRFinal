@@ -24,8 +24,6 @@ public class BulletScript : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Gun") return;
-
         if (collision.gameObject.name.Contains("NPC")) //Name is temporary just in case either of you are using a tag
         {
             Destroy(collision.gameObject);
@@ -37,7 +35,7 @@ public class BulletScript : MonoBehaviour
 
         }
 
-        if (hitParticlePrefab != null)
+        if (hitParticlePrefab != null || collision.gameObject.tag != "Gun" || collision.gameObject.tag != "Player")
         {
             GameObject particles = Instantiate(hitParticlePrefab);
             particles.transform.position = transform.position;

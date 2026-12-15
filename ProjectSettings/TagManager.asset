@@ -10,6 +10,8 @@ TagManager:
   - Target Spots
   - NPC
   - Gun
+  - Stock
+  - StockCollider
   layers:
   - Default
   - TransparentFX
@@ -20,8 +22,8 @@ TagManager:
   - Dynamic
   - Monitor
   - ItemContainer
-  - 
-  - 
+  - StockingBasket
+  - I_Dynamic
   - 
   - 
   - 

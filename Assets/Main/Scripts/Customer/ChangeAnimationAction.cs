@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
-using UnityEngine.AdaptivePerformance.Provider;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(
@@ -39,9 +38,6 @@ public partial class ChangeAnimationAction : Unity.Behavior.Action
                 break;
 
         }
-
-        Debug.Log(animationName);
-
 
         MonoBehaviour[] allScripts = UnityEngine.Object.FindObjectsByType<MonoBehaviour>();
 

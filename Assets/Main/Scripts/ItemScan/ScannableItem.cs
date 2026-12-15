@@ -5,5 +5,5 @@ public class ScannableItem : ScriptableObject
 {
     public string itemName;
     public int itemPrice;
-    public Mesh itemMesh;
+    public GameObject itemPrefab;
 }
