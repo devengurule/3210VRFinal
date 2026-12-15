@@ -50,7 +50,7 @@ public class GunFireScript : MonoBehaviour
         {
             if (item.TryGetComponent<BoxCollider>(out BoxCollider bx))
             {
-                bx.excludeLayers = LayerMask.GetMask("Dynamic");
+                bx.excludeLayers = LayerMask.GetMask("I_Dynamic");
             }
             currentMag = item.GetComponent<AmmoScript>();
             UpdateDisplay();

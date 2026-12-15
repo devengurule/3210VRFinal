@@ -62,6 +62,7 @@ public class MonitorController : MonoBehaviour
 
     [SerializeField] private int bulletPrice = 100;
     [SerializeField] private int batteryPrice = 200;
+    [SerializeField] private AudioSource moneyAudio;
 
     public static event Action<CameraID> OnCameraChanged;
     private CurrentItem currentItem = CurrentItem.bullet;
@@ -181,6 +182,8 @@ public class MonitorController : MonoBehaviour
         currentTotalMoney += value;
 
         currentMoney.text = currentTotalMoney.ToString();
+
+        moneyAudio.PlayOneShot(GameController.instance.SFXController.GetAudioClip(SFX.checkOut));
     }
 
     private void TeleportPlayerSequence(Transform position)

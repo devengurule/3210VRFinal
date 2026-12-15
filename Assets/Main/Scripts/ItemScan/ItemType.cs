@@ -25,11 +25,36 @@ public class ItemType : MonoBehaviour, I_ScanObject
     public void ObjectScanned()
     {
         if (itemScanned) return;
+
+        itemScanned = true;
+
+        ItemManager itemManager = null;
+
         for (int i = 0; i < m_AllScannables.Count; i++)
         {
-            m_AllScannables[i].SendingScannedValues(itemPrice, itemName);
+            if (m_AllScannables[i] is MonoBehaviour behaviour &&
+                behaviour == null)
+                continue;
+
+            if (m_AllScannables[i] is ItemManager manager)
+            {
+                itemManager = manager;
+                continue;
+            }
+
+            m_AllScannables[i].SendingScannedValues(
+                itemPrice,
+                itemName
+            );
         }
-        itemScanned = true;
+
+        if (itemManager != null)
+        {
+            itemManager.SendingScannedValues(
+                itemPrice,
+                itemName
+            );
+        }
     }
 
     public void SendingScannedValues(int iP, string iN)
