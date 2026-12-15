@@ -23,6 +23,7 @@ public class ActivateZombie : MonoBehaviour, I_Items
     private bool zombietransformed = false;
     private bool zombietimerstartedonce = false;
     private bool fenceClosed = false;
+    private bool activatedClosed = false;
 
     private float zombieTime;
     private float zombieKillTime;
@@ -60,30 +61,44 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
     private void FenceClosed(bool closed)
     {
-        if (fenceClosed && !customerisZombie)
+        // Reset when the fence opens.
+        if (!closed)
         {
+            fenceClosed = false;
+            activatedClosed = false;
+            return;
+        }
 
-            // This finds all objects that use the scan interface.
+        // Only run once while the fence is closed.
+        if (activatedClosed) return;
+
+        fenceClosed = true;
+        activatedClosed = true;
+
+        if (!customerisZombie)
+        {
             MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+            m_AllTrackingSpawns.Clear();
 
             for (int i = 0; i < allScripts.Length; i++)
             {
                 if (allScripts[i] is I_Items && allScripts[i] != this)
+                {
                     m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+                }
             }
 
             for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
                 m_AllTrackingSpawns[i].AllItemsScanned();
             }
+
+            return;
         }
-        if (!customerisZombie) return;
 
-        fenceClosed = closed;
-
-        if (fenceClosed)
+        if (customerisZombie)
         {
- 
             StopZombieTimers();
 
             zombieChange.SetActive(false);
@@ -93,31 +108,21 @@ public class ActivateZombie : MonoBehaviour, I_Items
                 humanChange[i].SetActive(true);
             }
 
-            // This finds all objects that use the scan interface.
             MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+            m_AllTrackingSpawns.Clear();
 
             for (int i = 0; i < allScripts.Length; i++)
             {
                 if (allScripts[i] is I_Items && allScripts[i] != this)
+                {
                     m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+                }
             }
 
             for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
                 m_AllTrackingSpawns[i].AllItemsScanned();
-            }
-
-        }
-        else
-        {
-
-            if (zombietransformed)
-            {
-                ResumeZombieKillTimer();
-            }
-            else if (zombietimerstartedonce)
-            {
-                ResumeZombieTimer();
             }
         }
     }
