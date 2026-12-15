@@ -92,6 +92,6 @@ public class CountingScanned : MonoBehaviour, I_ScanObject, I_Items
 
     public void CustomerExited()
     {
-        //OrderCompleted();
+        OrderCompleted();
     }
 }

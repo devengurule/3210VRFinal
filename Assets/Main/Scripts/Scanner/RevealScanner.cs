@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System.Collections.Generic;
 
 public class RevealScanner : MonoBehaviour
 {
@@ -20,6 +21,13 @@ public class RevealScanner : MonoBehaviour
 
     private MaterialPropertyBlock scannerBlock;
 
+    // ADDED: Bite Mark Settings
+    [Header("Bite Mark Settings")]
+    [SerializeField] private float biteActivateDistance = 0.01f;
+    [SerializeField] private float biteDeactivateDistance = 1.38f;
+
+    private List<GameObject> biteMarks = new List<GameObject>();
+
     private static readonly int scannerPositionProperty =
         Shader.PropertyToID("_ScannerPosition");
 
@@ -32,56 +40,68 @@ public class RevealScanner : MonoBehaviour
     private void Awake()
     {
         scannerBlock = new MaterialPropertyBlock();
+
+        
     }
 
     private void Update()
     {
-        if (!scannerActive)
-        {
-            DeactivateScanner();
-            return;
-        }
         DetectingObject();
+
+        // ADDED: Update bite mark activation.
+        UpdateBiteMarks();
     }
 
-
-    public void ActivateScanner()
+    // ADDED: Bite Mark Distance Detection
+    private void UpdateBiteMarks()
     {
-        scannerActive = true;
+        if (target == null)
+            return;
 
-        MonoBehaviour[] allScripts = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(
+        // ADDED: Find all bite marks, including inactive ones.
+        MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>(
             FindObjectsInactive.Include,
             FindObjectsSortMode.None
         );
 
-        for (int i = 0; i < allScripts.Length; i++)
+        foreach (MonoBehaviour script in allScripts)
         {
-            if (allScripts[i].gameObject.CompareTag("Bites"))
+            if (script.CompareTag("Bites") &&
+                !biteMarks.Contains(script.gameObject))
             {
-                allScripts[i].gameObject.SetActive(true);
-            }
-        }
-    }
-    public void DeactivateScanner()
-    {
-        scannerActive = false;
+                biteMarks.Add(script.gameObject);
 
-        MonoBehaviour[] allScripts = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(
-            FindObjectsInactive.Include,
-            FindObjectsSortMode.None
-        );
-
-        for (int i = 0; i < allScripts.Length; i++)
-        {
-            if (allScripts[i].gameObject.CompareTag("Bites"))
-            {
-                allScripts[i].gameObject.SetActive(false);
+                // Start with all bite marks deactivated.
+                script.gameObject.SetActive(false);
             }
         }
 
-        ClearPreviousRenderer();
+        foreach (GameObject bite in biteMarks)
+        {
+            if (bite == null)
+                continue;
 
+            float distance = Vector3.Distance(
+                transform.position,
+                bite.transform.position
+            );
+
+            Debug.Log(distance);
+
+            // Activate when the scanner gets close.
+            if (!bite.activeSelf && distance <= biteActivateDistance)
+            {
+                bite.SetActive(true);
+            }
+
+            // Deactivate when the scanner moves away.
+            else if (bite.activeSelf && distance >= biteDeactivateDistance)
+            {
+                bite.SetActive(false);
+            }
+        }
     }
+
     private void DetectingObject()
     {
 
@@ -127,7 +147,7 @@ public class RevealScanner : MonoBehaviour
         }
         else
         {
-            
+
         }
     }
 

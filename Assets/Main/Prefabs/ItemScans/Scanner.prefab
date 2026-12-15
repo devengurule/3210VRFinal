@@ -224,6 +224,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 19
   queryTriggerInteraction: 1
+  biteActivateDistance: 1.1
+  biteDeactivateDistance: 1.55
 --- !u!114 &7354973894236662068
 MonoBehaviour:
   m_ObjectHideFlags: 0

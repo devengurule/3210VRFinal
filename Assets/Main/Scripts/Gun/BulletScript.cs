@@ -12,14 +12,7 @@ public class BulletScript : MonoBehaviour
     {
         StartCoroutine(TimeOut());
 
-        // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
-
-        for (int i = 0; i < allScripts.Length; i++)
-        {
-            if (allScripts[i] is I_Items && allScripts[i] != this)
-                m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
-        }
+     
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -27,6 +20,15 @@ public class BulletScript : MonoBehaviour
         if (collision.gameObject.name.Contains("NPC")) //Name is temporary just in case either of you are using a tag
         {
             Destroy(collision.gameObject);
+
+            // This finds all objects that use the scan interface.
+            MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+            for (int i = 0; i < allScripts.Length; i++)
+            {
+                if (allScripts[i] is I_Items && allScripts[i] != this)
+                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+            }
 
             for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
