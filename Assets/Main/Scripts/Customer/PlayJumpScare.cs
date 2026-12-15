@@ -54,6 +54,6 @@ public class PlayJumpScare : MonoBehaviour
     {
         yield return new WaitForSeconds(jumpScareTimer);
 
-        SceneManager.LoadScene("TestingStoreScene");
+        SceneManager.LoadScene("DeathScene");
     }
 }
