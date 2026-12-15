@@ -11,6 +11,8 @@ public class RevealScanner : MonoBehaviour
     [SerializeField] private string hitObject;
     public Transform target;
 
+    private bool scannerActive = false;
+
     [SerializeField] private LayerMask layerMask = Physics.DefaultRaycastLayers;
     public QueryTriggerInteraction queryTriggerInteraction = QueryTriggerInteraction.Ignore;
 
@@ -34,9 +36,52 @@ public class RevealScanner : MonoBehaviour
 
     private void Update()
     {
+        if (!scannerActive)
+        {
+            DeactivateScanner();
+            return;
+        }
         DetectingObject();
     }
 
+
+    public void ActivateScanner()
+    {
+        scannerActive = true;
+
+        MonoBehaviour[] allScripts = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None
+        );
+
+        for (int i = 0; i < allScripts.Length; i++)
+        {
+            if (allScripts[i].gameObject.CompareTag("Bites"))
+            {
+                allScripts[i].gameObject.SetActive(true);
+            }
+        }
+    }
+    public void DeactivateScanner()
+    {
+        scannerActive = false;
+
+        MonoBehaviour[] allScripts = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None
+        );
+
+        for (int i = 0; i < allScripts.Length; i++)
+        {
+            if (allScripts[i].gameObject.CompareTag("Bites"))
+            {
+                allScripts[i].gameObject.SetActive(false);
+            }
+        }
+
+        ClearPreviousRenderer();
+
+    }
     private void DetectingObject()
     {
 
@@ -114,6 +159,7 @@ public class RevealScanner : MonoBehaviour
 
         // this is just applying the updated properties.
         activeRenderer.SetPropertyBlock(scannerBlock);
+
     }
 
     private void ClearPreviousRenderer()
@@ -121,16 +167,23 @@ public class RevealScanner : MonoBehaviour
         if (activeRenderer == null)
             return;
 
-       
-        // this is just reseting the visibility by setting the radius to zero.
         activeRenderer.GetPropertyBlock(scannerBlock);
+
+        scannerBlock.SetVector(
+            scannerPositionProperty,
+            Vector4.zero
+        );
+
         scannerBlock.SetFloat(radiusProperty, 0f);
+
         activeRenderer.SetPropertyBlock(scannerBlock);
+
         activeRenderer = null;
     }
 
     private void OnDisable()
     {
         ClearPreviousRenderer();
+
     }
 }
