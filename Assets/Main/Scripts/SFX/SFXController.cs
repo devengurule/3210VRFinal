@@ -7,7 +7,9 @@ public enum SFX
     bulletImpact,
     footstep,
     sBackground,
-    sBuzz
+    sBuzz,
+    dAmbience,
+    dHorrorAmbience
 }
 
 public class SFXController : MonoBehaviour
