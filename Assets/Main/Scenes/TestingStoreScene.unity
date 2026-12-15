@@ -21897,6 +21897,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 938692422892344171, guid: a4731fadb1afbad4d97b8c9ff5f72b4d, type: 3}
+      propertyPath: totalTimeInSecs
+      value: 480
+      objectReference: {fileID: 0}
     - target: {fileID: 4574491094355465009, guid: a4731fadb1afbad4d97b8c9ff5f72b4d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
