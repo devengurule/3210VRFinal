@@ -23,4 +23,17 @@ Tyler lee: My Contributions,
 -Customer zombie transformation
 -Customer Spawning 
 -Customer Death resetting
--Merging bite generation with the customer character models 
+-Merging bite generation with the customer character models
+
+Deven Gurule:
+-Store Scene design/layout
+-Register:
+	Security Camera UI/Logic
+	Shop UI/Logic
+	Helped with the Fence
+-Teleportation
+-Fade to Black Transition
+-All Sounds
+-All Lighting
+-Managing GitHub
+-Restocking Minigame
