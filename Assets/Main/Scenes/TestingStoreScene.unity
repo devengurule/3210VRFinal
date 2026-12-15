@@ -33173,14 +33173,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 202744666}
     m_Modifications:
-    - target: {fileID: 577439077077756869, guid: 443c3634a0e9d3a49922eefd28485c43, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8472c081890f95b4e86d042b6ebe7a71, type: 2}
-    - target: {fileID: 1907293439900049532, guid: 443c3634a0e9d3a49922eefd28485c43, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8472c081890f95b4e86d042b6ebe7a71, type: 2}
+    - target: {fileID: 658021859663535263, guid: 443c3634a0e9d3a49922eefd28485c43, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 658021859663535263, guid: 443c3634a0e9d3a49922eefd28485c43, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2779827822143728981, guid: 443c3634a0e9d3a49922eefd28485c43, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.0087
