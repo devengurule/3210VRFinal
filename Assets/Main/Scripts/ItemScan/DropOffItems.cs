@@ -22,24 +22,10 @@ public class DropOffItems : MonoBehaviour, I_Customer
 
     public IEnumerator SpawnItemsCoroutine(int itemsToSpawn)
     {
-        for (int i = 0; i < itemsToSpawn; i++)
-        {
-            yield return new WaitForSeconds(0.5f);
-            ScannableItem currentScanItem = scannableItems[Random.Range(0, scannableItems.Length)];
-            GameObject spawnedItem = Instantiate(
-                currentScanItem.itemPrefab,
-                spawnLocation.position,
-                Quaternion.identity,
-                parentTransform
-            );
+        m_AllTrackingSpawns.Clear();
 
-            I_ScanObject m_AllScanables = spawnedItem.GetComponent<I_ScanObject>();
-            m_AllScanables.SendingSpawnedValues(currentScanItem.itemPrice, currentScanItem.itemName);
-        }
-
-
-        // This finds all objects that use the scan interface.
-        MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+        MonoBehaviour[] allScripts =
+            FindObjectsByType<MonoBehaviour>();
 
         for (int i = 0; i < allScripts.Length; i++)
         {
@@ -50,6 +36,29 @@ public class DropOffItems : MonoBehaviour, I_Customer
         for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
         {
             m_AllTrackingSpawns[i].ItemsSpawned(itemsToSpawn);
+        }
+
+        for (int i = 0; i < itemsToSpawn; i++)
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            ScannableItem currentScanItem =
+                scannableItems[Random.Range(0, scannableItems.Length)];
+
+            GameObject spawnedItem = Instantiate(
+                currentScanItem.itemPrefab,
+                spawnLocation.position,
+                Quaternion.identity,
+                parentTransform
+            );
+
+            I_ScanObject m_AllScanables =
+                spawnedItem.GetComponent<I_ScanObject>();
+
+            m_AllScanables.SendingSpawnedValues(
+                currentScanItem.itemPrice,
+                currentScanItem.itemName
+            );
         }
     }
 

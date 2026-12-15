@@ -29,6 +29,9 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
     // keeping track of scanned values
     public void SendingScannedValues(int iP, string iN)
     {
+        if (spawnedItems <= 0)
+            return;
+
         scannedItems += 1;
 
         if (scannedItems >= spawnedItems)
@@ -56,6 +59,7 @@ public class ItemManager : MonoBehaviour, I_Items, I_ScanObject
     public void ItemsSpawned(int iAmount)
     {
         spawnedItems = iAmount;
+        scannedItems = 0;
     }
     // keep empty
     public void AllItemsScanned()
