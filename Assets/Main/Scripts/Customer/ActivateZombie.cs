@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ActivateZombie : MonoBehaviour, I_Items
@@ -22,9 +23,12 @@ public class ActivateZombie : MonoBehaviour, I_Items
     private bool zombietransformed = false;
     private bool zombietimerstartedonce = false;
     private bool fenceClosed = false;
+    private bool activatedClosed = false;
 
     private float zombieTime;
     private float zombieKillTime;
+
+    private List<I_Items> m_AllTrackingSpawns = new List<I_Items>();
 
     private void OnEnable()
     {
@@ -57,25 +61,68 @@ public class ActivateZombie : MonoBehaviour, I_Items
 
     private void FenceClosed(bool closed)
     {
-        if (!customerisZombie) return;
-
-        fenceClosed = closed;
-
-        if (fenceClosed)
+        // Reset when the fence opens.
+        if (!closed)
         {
- 
-            StopZombieTimers();
+            fenceClosed = false;
+            activatedClosed = false;
+            return;
         }
-        else
-        {
 
-            if (zombietransformed)
+        // Only run once while the fence is closed.
+        if (activatedClosed) return;
+
+        fenceClosed = true;
+        activatedClosed = true;
+
+        if (!customerisZombie)
+        {
+            MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+            m_AllTrackingSpawns.Clear();
+
+            for (int i = 0; i < allScripts.Length; i++)
             {
-                ResumeZombieKillTimer();
+                if (allScripts[i] is I_Items && allScripts[i] != this)
+                {
+                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+                }
             }
-            else if (zombietimerstartedonce)
+
+            for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
             {
-                ResumeZombieTimer();
+                m_AllTrackingSpawns[i].AllItemsScanned();
+            }
+
+            return;
+        }
+
+        if (customerisZombie)
+        {
+            StopZombieTimers();
+
+            zombieChange.SetActive(false);
+
+            for (int i = 0; i < humanChange.Length; i++)
+            {
+                humanChange[i].SetActive(true);
+            }
+
+            MonoBehaviour[] allScripts = FindObjectsByType<MonoBehaviour>();
+
+            m_AllTrackingSpawns.Clear();
+
+            for (int i = 0; i < allScripts.Length; i++)
+            {
+                if (allScripts[i] is I_Items && allScripts[i] != this)
+                {
+                    m_AllTrackingSpawns.Add(allScripts[i] as I_Items);
+                }
+            }
+
+            for (int i = 0; i < m_AllTrackingSpawns.Count; i++)
+            {
+                m_AllTrackingSpawns[i].AllItemsScanned();
             }
         }
     }

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8740048214706389639}
   - component: {fileID: 1907293439900049532}
   - component: {fileID: 1248634786652482222}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Gun
   m_Icon: {fileID: 0}
@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 3
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8472c081890f95b4e86d042b6ebe7a71, type: 2}
+  - {fileID: 2100000, guid: 668eee6aadf73604b929f10c213d063e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 8185767007978407512}
   - component: {fileID: 7456642166878193156}
   - component: {fileID: 658021859663535263}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: AmmoSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164,7 +164,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: -0.02, y: 0.18, z: 0.06}
+  m_Size: {x: 0.02, y: 0.18, z: 0.06}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &658021859663535263
 MonoBehaviour:
@@ -250,7 +250,7 @@ GameObject:
   - component: {fileID: 8119393043698259988}
   - component: {fileID: 1848849191444858039}
   - component: {fileID: 6657206910388251849}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: AmmoDisplayCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -265,7 +265,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2516712749537137622}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.0409}
+  m_LocalPosition: {x: 0, y: 0, z: -0.0339}
   m_LocalScale: {x: 0.0006, y: 0.0006, z: 0.0006}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -350,7 +350,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5191173312602973975}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Firing Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -381,7 +381,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5303358534705618228}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Attach Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -415,7 +415,7 @@ GameObject:
   - component: {fileID: 7688046540659367180}
   - component: {fileID: 4175801344607312412}
   - component: {fileID: 3771395889096204143}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -641,7 +641,7 @@ GameObject:
   - component: {fileID: 820346960542110071}
   - component: {fileID: 7367223519860057296}
   - component: {fileID: 755030675470546167}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -779,7 +779,7 @@ GameObject:
   - component: {fileID: 4543456239801515573}
   - component: {fileID: 577439077077756869}
   - component: {fileID: 3401180513491779437}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Cube (1)
   m_TagString: Gun
   m_Icon: {fileID: 0}
@@ -795,8 +795,8 @@ Transform:
   m_GameObject: {fileID: 5383265913376245241}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.099999994, z: -0.099999905}
-  m_LocalScale: {x: 0.1, y: 0.3, z: 0.10000001}
+  m_LocalPosition: {x: -0.0017, y: 0.099999994, z: -0.099999905}
+  m_LocalScale: {x: 0.10982108, y: 0.3, z: 0.10000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8403753101389578487}
@@ -890,7 +890,7 @@ GameObject:
   - component: {fileID: 8449629442047093564}
   - component: {fileID: 3365073757406574736}
   - component: {fileID: 932873176434368095}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: MuzzleFlash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3226,7 +3226,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8403753101389578487}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: GEO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
