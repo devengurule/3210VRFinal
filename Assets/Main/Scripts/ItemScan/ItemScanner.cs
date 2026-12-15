@@ -10,9 +10,18 @@ public class ItemScanner : MonoBehaviour
     [SerializeField] private LayerMask layerMask = Physics.DefaultRaycastLayers;
     public QueryTriggerInteraction queryTriggerInteraction = QueryTriggerInteraction.Ignore;
 
+    private AudioSource audioSource;
+
+    private void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
     // This checks if the target can be scanned.
     public void ScanObject()
     {
+        audioSource.PlayOneShot(GameController.instance.SFXController.GetAudioClip(SFX.checkOutBeep));
+
         if (target == null)
             return;
 
